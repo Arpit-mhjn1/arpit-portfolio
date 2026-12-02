@@ -40,6 +40,7 @@ html.dark {
 
 html {
     scroll-behavior: smooth;
+    overflow-x: clip;
 }
 
 body {
@@ -998,8 +999,8 @@ html:not(.dark) .isometric-keyboard {
 ========================================= */
 .avatar-section {
     position: relative;
-    min-height: 210vh;
-    padding: 0 5%;
+    min-height: 235vh;
+    padding: 0 4%;
     z-index: 2;
 }
 
@@ -1011,19 +1012,32 @@ html:not(.dark) .isometric-keyboard {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 1rem 0;
+    padding: 0.75rem 0;
+    overflow: hidden;
 }
 
 .avatar-showcase-inner {
     display: flex;
     align-items: center;
     justify-content: center;
-    max-width: 960px;
+    max-width: 1220px;
     width: 100%;
+    height: 100%;
     margin: 0 auto;
 }
 
+.avatar-constellation-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .avatar-stage-wrap {
+    position: relative;
+    z-index: 6;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1035,14 +1049,126 @@ html:not(.dark) .isometric-keyboard {
 
 .avatar-space-scene {
     position: relative;
-    width: 380px;
+    width: 280px;
     max-width: 100%;
-    height: clamp(410px, 72vh, 620px);
+    height: clamp(320px, 56vh, 470px);
     transform-style: preserve-3d;
     display: flex;
     align-items: flex-end;
     justify-content: center;
     will-change: transform;
+}
+
+/* Floating & Flowing Resume Skills Constellation */
+.avatar-skills-orbit {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    perspective: 1200px;
+    z-index: 8;
+}
+
+.skill-orb {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.74);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--orb-border, rgba(34, 211, 238, 0.38));
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), 0 0 18px var(--orb-glow, rgba(34, 211, 238, 0.16));
+    color: #f8fafc;
+    pointer-events: auto;
+    white-space: nowrap;
+    will-change: transform, opacity;
+    opacity: 0;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+html:not(.dark) .skill-orb {
+    background: rgba(15, 23, 42, 0.8);
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.26), 0 0 16px var(--orb-glow, rgba(34, 211, 238, 0.2));
+}
+
+.skill-orb:hover {
+    border-color: var(--orb-accent, #22d3ee);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 24px var(--orb-glow, rgba(34, 211, 238, 0.4));
+    z-index: 20;
+}
+
+.skill-orb-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--orb-icon-bg, rgba(34, 211, 238, 0.16));
+    color: var(--orb-accent, #22d3ee);
+    font-size: 1.05rem;
+    flex-shrink: 0;
+}
+
+.skill-orb-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.skill-orb-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.skill-orb-text strong {
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #f8fafc;
+    letter-spacing: 0.1px;
+}
+
+.skill-orb-text span {
+    font-size: 0.67rem;
+    color: rgba(226, 232, 240, 0.72);
+    font-weight: 500;
+}
+
+/* Category Accent Themes */
+.skill-lang {
+    --orb-accent: #22d3ee;
+    --orb-border: rgba(34, 211, 238, 0.38);
+    --orb-glow: rgba(34, 211, 238, 0.2);
+    --orb-icon-bg: rgba(34, 211, 238, 0.16);
+}
+.skill-ai {
+    --orb-accent: #c084fc;
+    --orb-border: rgba(192, 132, 252, 0.42);
+    --orb-glow: rgba(168, 85, 247, 0.24);
+    --orb-icon-bg: rgba(168, 85, 247, 0.18);
+}
+.skill-web {
+    --orb-accent: #34d399;
+    --orb-border: rgba(52, 211, 153, 0.38);
+    --orb-glow: rgba(16, 185, 129, 0.22);
+    --orb-icon-bg: rgba(16, 185, 129, 0.16);
+}
+.skill-cloud {
+    --orb-accent: #fbbf24;
+    --orb-border: rgba(251, 191, 36, 0.38);
+    --orb-glow: rgba(245, 158, 11, 0.2);
+    --orb-icon-bg: rgba(245, 158, 11, 0.16);
+}
+.skill-cs {
+    --orb-accent: #fb7185;
+    --orb-border: rgba(251, 113, 133, 0.38);
+    --orb-glow: rgba(244, 63, 94, 0.2);
+    --orb-icon-bg: rgba(244, 63, 94, 0.16);
 }
 
 .avatar-aura-glow {
@@ -1064,8 +1190,8 @@ html:not(.dark) .avatar-aura-glow {
     position: absolute;
     top: 52%;
     left: 50%;
-    width: 320px;
-    height: 320px;
+    width: 250px;
+    height: 250px;
     border-radius: 50%;
     border: 1.5px solid rgba(34, 211, 238, 0.45);
     box-shadow: 0 0 18px rgba(34, 211, 238, 0.2);
@@ -1114,10 +1240,10 @@ html:not(.dark) .avatar-orbit {
     position: absolute;
     bottom: 6px;
     left: 50%;
-    width: 260px;
-    height: 260px;
-    margin-left: -130px;
-    margin-bottom: -102px;
+    width: 210px;
+    height: 210px;
+    margin-left: -105px;
+    margin-bottom: -82px;
     transform-style: preserve-3d;
     transform: translateZ(-15px) rotateX(76deg);
     pointer-events: none;
@@ -1235,54 +1361,116 @@ html:not(.dark) #avatar-3d-canvas {
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
 }
 
+html:not(.dark) .avatar-drag-hint {
+    background: rgba(15, 23, 42, 0.7);
+    color: #f8fafc;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    text-shadow: none;
+}
+
 @media (max-width: 968px) {
     .avatar-section {
-        min-height: 165vh;
+        min-height: 185vh;
     }
     .avatar-sticky-stage {
         top: var(--nav-h, 114px);
         height: calc(100vh - var(--nav-h, 114px));
         height: calc(100dvh - var(--nav-h, 114px));
+        padding: 0.4rem 0;
+    }
+    .avatar-constellation-stage {
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.65rem;
+    }
+    .avatar-stage-wrap {
+        order: 1;
     }
     .avatar-space-scene {
-        height: clamp(320px, 56dvh, 460px);
-        width: 280px;
+        height: clamp(205px, 34dvh, 275px);
+        width: 180px;
     }
     .avatar-orbit {
-        width: 260px;
-        height: 260px;
+        width: 175px;
+        height: 175px;
     }
     .avatar-pedestal {
-        width: 210px;
-        height: 210px;
-        margin-left: -105px;
-        margin-bottom: -82px;
+        width: 145px;
+        height: 145px;
+        margin-left: -72.5px;
+        margin-bottom: -56px;
     }
     .avatar-drag-hint {
-        margin-top: 1.35rem;
-        font-size: 0.78rem;
+        margin-top: 0.85rem;
+        font-size: 0.72rem;
+    }
+    .avatar-skills-orbit {
+        position: static;
+        order: 2;
+        width: 100%;
+        max-width: 520px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.4rem;
+        padding: 0 0.15rem;
+    }
+    .skill-orb {
+        position: relative;
+        top: auto;
+        left: auto;
+        padding: 0.36rem 0.55rem;
+        border-radius: 10px;
+        gap: 0.45rem;
+        white-space: normal;
+    }
+    .skill-orb-icon {
+        width: 24px;
+        height: 24px;
+        border-radius: 7px;
+        font-size: 0.85rem;
+    }
+    .skill-orb-icon svg {
+        width: 13px;
+        height: 13px;
+    }
+    .skill-orb-text strong {
+        font-size: 0.68rem;
+        line-height: 1.15;
+    }
+    .skill-orb-text span {
+        display: none;
     }
 }
 
 @media (max-width: 480px) {
     .avatar-space-scene {
-        height: clamp(270px, 50dvh, 390px);
-        width: 230px;
+        height: clamp(185px, 31dvh, 240px);
+        width: 160px;
     }
     .avatar-orbit {
-        width: 215px;
-        height: 215px;
+        width: 155px;
+        height: 155px;
     }
     .avatar-pedestal {
-        width: 180px;
-        height: 180px;
-        margin-left: -90px;
-        margin-bottom: -68px;
+        width: 130px;
+        height: 130px;
+        margin-left: -65px;
+        margin-bottom: -50px;
     }
     .avatar-hud-chip {
-        top: 6px;
-        right: 0;
-        padding: 5px 10px;
-        font-size: 0.72rem;
+        top: 4px;
+        right: -4px;
+        padding: 4px 8px;
+        font-size: 0.66rem;
+    }
+    .skill-orb {
+        padding: 0.3rem 0.45rem;
+    }
+    .skill-orb-text strong {
+        font-size: 0.63rem;
     }
 }

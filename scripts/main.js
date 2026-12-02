@@ -4,7 +4,7 @@ lucide.createIcons();
 // Custom Cursor
 const cursorDot = document.querySelector('.cursor-dot');
 const cursorOutline = document.querySelector('.cursor-outline');
-const interactiveElements = document.querySelectorAll('a, button, input, textarea, .project-card, .icon-btn, .iso-key, .avatar-stage-wrap');
+const interactiveElements = document.querySelectorAll('a, button, input, textarea, .project-card, .icon-btn, .iso-key, .avatar-stage-wrap, .skill-orb');
 
 let lastX = 0;
 let lastY = 0;
@@ -750,7 +750,7 @@ if (holoCard && holoCardInner) {
             ease: 'none',
             scrollTrigger: {
                 trigger: section,
-                start: 'top 25%',
+                start: 'top 35%',
                 end: 'bottom 96%',
                 scrub: 0.25,
                 onUpdate: () => {
@@ -760,14 +760,103 @@ if (holoCard && holoCardInner) {
         });
     }
 
-    // Smooth Render Loop (interpolates drag easing)
-    function tick() {
+    // Smooth Render Loop & Scroll-Driven Flowing Skills Constellation
+    const constellationEl = document.querySelector('.avatar-constellation-stage');
+    const skillOrbs = Array.from(document.querySelectorAll('.skill-orb'));
+
+    // Staggered curved orbital arc anchors for left & right desktop flanks (8 slots per side)
+    const DESKTOP_ARC_SLOTS = [
+        { x: 275, y: -205, z: 20 },
+        { x: 375, y: -145, z: -15 },
+        { x: 300, y: -85,  z: 35 },
+        { x: 405, y: -25,  z: 0 },
+        { x: 400, y: 38,   z: 30 },
+        { x: 300, y: 98,   z: -20 },
+        { x: 370, y: 158,  z: 25 },
+        { x: 270, y: 215,  z: 10 }
+    ];
+
+    function clamp01(v) {
+        return v < 0 ? 0 : (v > 1 ? 1 : v);
+    }
+
+    function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+    }
+
+    function getOrbEmergence(order, progress) {
+        const revealStart = (order / 16) * 0.36;
+        return easeOutCubic(clamp01((progress + 0.04 - revealStart) / 0.20));
+    }
+
+    function updateSkillsFlow(nowMs) {
+        if (!skillOrbs.length) return;
+        const isMobile = window.innerWidth <= 968;
+        const progress = clamp01(scrollAngle / 360);
+        const rotRad = ((scrollAngle + manualOffset) * Math.PI) / 180;
+        const timeSec = nowMs * 0.001;
+
+        if (!isMobile && constellationEl) {
+            const cw = constellationEl.clientWidth || 1100;
+            const ch = constellationEl.clientHeight || 620;
+            // Scale cleanly so pills fit inside 1024px-1440px viewports without clipping or overlapping avatar
+            const scaleX = Math.min(1.08, Math.max(0.68, (cw - 260) / 860));
+            const scaleY = Math.min(1.05, Math.max(0.68, (ch - 80) / 500));
+
+            for (let i = 0; i < skillOrbs.length; i++) {
+                const orb = skillOrbs[i];
+                const side = orb.dataset.side === 'left' ? -1 : 1;
+                const slotIdx = Number(orb.dataset.slot) || 0;
+                const order = Number(orb.dataset.order) || 0;
+                const anchor = DESKTOP_ARC_SLOTS[slotIdx] || DESKTOP_ARC_SLOTS[0];
+                const eased = getOrbEmergence(order, progress);
+
+                // Base target position along flanking arcs
+                const targetX = side * anchor.x * scaleX;
+                const targetY = anchor.y * scaleY;
+
+                // Smooth entry trajectory spiraling outward from avatar aura + scroll-linked orbital current
+                const spinFlowPhase = order * 0.72 + rotRad * 1.35 + timeSec * 1.15;
+                const flowX = Math.cos(spinFlowPhase) * 11 * eased;
+                const flowY = Math.sin(spinFlowPhase * 1.1) * 13 * eased;
+
+                // Pre-emergence tucked state slightly closer to central spine & lower
+                const curX = targetX * (0.35 + 0.65 * eased) + flowX;
+                const curY = targetY + (1 - eased) * 42 + flowY;
+                const curScale = 0.58 + 0.42 * eased;
+                const curZ = anchor.z * eased;
+
+                orb.style.opacity = eased.toFixed(3);
+                orb.style.transform = `translate3d(calc(-50% + ${curX.toFixed(1)}px), calc(-50% + ${curY.toFixed(1)}px), ${curZ.toFixed(1)}px) scale(${curScale.toFixed(3)})`;
+            }
+        } else {
+            // Mobile: clean grid beneath compact avatar with alternating left/right emergence & gentle vertical wave
+            for (let i = 0; i < skillOrbs.length; i++) {
+                const orb = skillOrbs[i];
+                const side = orb.dataset.side === 'left' ? -1 : 1;
+                const order = Number(orb.dataset.order) || 0;
+                const eased = getOrbEmergence(order, progress);
+
+                const wavePhase = order * 0.65 + rotRad * 1.2 + timeSec * 1.2;
+                const floatY = Math.sin(wavePhase) * 3.5 * eased;
+                const slideX = side * (1 - eased) * 26;
+                const slideY = (1 - eased) * 18 + floatY;
+                const curScale = 0.8 + 0.2 * eased;
+
+                orb.style.opacity = eased.toFixed(3);
+                orb.style.transform = `translate3d(${slideX.toFixed(1)}px, ${slideY.toFixed(1)}px, 0px) scale(${curScale.toFixed(3)})`;
+            }
+        }
+    }
+
+    function tick(now) {
         manualOffset += (targetManualOffset - manualOffset) * 0.14;
         if (Math.abs(targetManualOffset - manualOffset) < 0.02) {
             manualOffset = targetManualOffset;
         }
 
         drawFrameByAngle(scrollAngle + manualOffset);
+        updateSkillsFlow(now);
         requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);

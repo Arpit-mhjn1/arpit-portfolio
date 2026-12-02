@@ -15,7 +15,7 @@
     <!-- Preload 3D Avatar Opening Frame -->
     <link rel="preload" as="image" href="assets/avatar/avatar_sheet_0.webp">
     <!-- Custom Styles -->
-    <link rel="stylesheet" href="styles/main.css?v=5.2">
+    <link rel="stylesheet" href="styles/main.css?v=6.1">
 </head>
 <body>
     <!-- Realistic Morning Background (Light Mode) -->
@@ -123,51 +123,170 @@
             </div>
         </section>
 
-        <!-- 3D Volumetric Avatar Section (Scroll-Driven 360° Turntable) -->
+        <!-- 3D Volumetric Avatar Section (Scroll-Driven 360° Turntable + Flowing Resume Skills) -->
         <section id="avatar-showcase" class="avatar-section">
             <div class="avatar-sticky-stage">
                 <div class="avatar-showcase-inner">
-                    <!-- Left: Interactive 3D Spatial Stage -->
-                    <div class="avatar-stage-wrap" id="avatar-stage-wrap" aria-label="Interactive 3D Avatar of Arpit Mahajan">
-                        <div class="avatar-space-scene" id="avatar-space-scene">
-                            <!-- Ambient Backlit Halo -->
-                            <div class="avatar-aura-glow"></div>
-
-                            <!-- Layer 1: Back Orbital Rings (Behind the 3D Avatar) -->
-                            <div class="avatar-orbit avatar-orbit-back" id="avatar-orbit-back">
-                                <span class="orbit-node"></span>
+                    <div class="avatar-constellation-stage">
+                        <!-- Flowing Resume Skills Orbit Field -->
+                        <div class="avatar-skills-orbit" id="avatar-skills-orbit" aria-label="Technical Skills from Resume">
+                            <!-- Left Wing -->
+                            <div class="skill-orb skill-lang" data-side="left" data-slot="0" data-order="0">
+                                <span class="skill-orb-icon"><i class="devicon-python-plain"></i></span>
+                                <div class="skill-orb-text">
+                                    <strong>Python · C++ · Java</strong>
+                                    <span>Programming Languages</span>
+                                </div>
                             </div>
-
-                            <!-- 3D Tilted Turntable Pedestal -->
-                            <div class="avatar-pedestal">
-                                <div class="pedestal-disc" id="pedestal-disc"></div>
-                                <div class="pedestal-ring-outer"></div>
-                                <div class="pedestal-ring-inner"></div>
-                                <div class="pedestal-shadow"></div>
+                            <div class="skill-orb skill-ai" data-side="right" data-slot="0" data-order="1">
+                                <span class="skill-orb-icon"><i data-lucide="sparkles"></i></span>
+                                <div class="skill-orb-text">
+                                    <strong>Generative AI & LLMs</strong>
+                                    <span>Groq · LangChain · LlamaIndex</span>
+                                </div>
                             </div>
-
-                            <!-- Layer 2: Volumetric Cutout Canvas -->
-                            <div class="avatar-figure-layer">
-                                <canvas id="avatar-3d-canvas" width="300" height="840"></canvas>
+                            <div class="skill-orb skill-lang" data-side="left" data-slot="1" data-order="2">
+                                <span class="skill-orb-icon"><i class="devicon-typescript-plain"></i></span>
+                                <div class="skill-orb-text">
+                                    <strong>JavaScript · TypeScript</strong>
+                                    <span>Frontend & Full-Stack</span>
+                                </div>
                             </div>
-
-                            <!-- Layer 3: Front Orbital Arc (Passes in front for true 3D Z-depth) -->
-                            <div class="avatar-orbit avatar-orbit-front" id="avatar-orbit-front">
-                                <span class="orbit-node orbit-node-front"></span>
+                            <div class="skill-orb skill-ai" data-side="right" data-slot="1" data-order="3">
+                                <span class="skill-orb-icon"><i data-lucide="brain-circuit"></i></span>
+                                <div class="skill-orb-text">
+                                    <strong>RAG Pipelines</strong>
+                                    <span>Context-Grounded Retrieval</span>
+                                </div>
                             </div>
-
-                            <!-- Floating 3D HUD Pill -->
-                            <div class="avatar-hud-chip">
-                                <span class="pulse-indicator"></span>
-                                <span id="avatar-angle-badge">000°</span>
-                                <span class="hud-divider">|</span>
-                                <span>360° 3D</span>
+                            <div class="skill-orb skill-web" data-side="left" data-slot="2" data-order="4">
+                                <span class="skill-orb-icon"><i class="devicon-fastapi-plain"></i></span>
+                                <div class="skill-orb-text">
+                                    <strong>FastAPI · Flask · Node.js</strong>
+                                    <span>Backend & RESTful APIs</span>
+                                </div>
+                            </div>
+                            <div class="skill-orb skill-ai" data-side="right" data-slot="2" data-order="5">
+                                <span class="skill-orb-icon"><i data-lucide="radar"></i></span>
+                                <div class="skill-orb-text">
+                                    <strong>Vector Search (Qdrant)</strong>
+                                    <span>Qdrant · pgvector</span>
+                                </div>
+                            </div>
+                            <div class="skill-orb skill-web" data-side="left" data-slot="3" data-order="6">
+                                <span class="skill-orb-icon"><i class="devicon-react-original"></i></span>
+                                <div class="skill-orb-text">
+                                    <strong>React.js · Tailwind · HTML/CSS</strong>
+                                    <span>Modern UI Architecture</span>
+                                </div>
+                            </div>
+                            <div class="skill-orb skill-ai" data-side="right" data-slot="3" data-order="7">
+                                <span class="skill-orb-icon"><i class="devicon-scikitlearn-plain"></i></span>
+                                <div class="skill-orb-text">
+                                    <strong>NLP & Scikit-learn</strong>
+                                    <span>Machine Learning</span>
+                                </div>
+                            </div>
+                            <div class="skill-orb skill-web" data-side="left" data-slot="4" data-order="8">
+                                <span class="skill-orb-icon"><i data-lucide="workflow"></i></span>
+                                <div class="skill-orb-text">
+                                    <strong>Celery & Async Workers</strong>
+                                    <span>Background Processing</span>
+                                </div>
+                            </div>
+                            <div class="skill-orb skill-cloud" data-side="right" data-slot="4" data-order="9">
+                                <span class="skill-orb-icon"><i class="devicon-docker-plain"></i></span>
+                                <div class="skill-orb-text">
+                                    <strong>Docker & Docker Compose</strong>
+                                    <span>Containerized Services</span>
+                                </div>
+                            </div>
+                            <div class="skill-orb skill-cloud" data-side="left" data-slot="5" data-order="10">
+                                <span class="skill-orb-icon"><i class="devicon-postgresql-plain"></i></span>
+                                <div class="skill-orb-text">
+                                    <strong>PostgreSQL · MySQL · SQL</strong>
+                                    <span>Database Engineering</span>
+                                </div>
+                            </div>
+                            <div class="skill-orb skill-cloud" data-side="right" data-slot="5" data-order="11">
+                                <span class="skill-orb-icon"><i class="devicon-git-plain"></i></span>
+                                <div class="skill-orb-text">
+                                    <strong>Git & GitHub</strong>
+                                    <span>350+ Contributions</span>
+                                </div>
+                            </div>
+                            <div class="skill-orb skill-cloud" data-side="left" data-slot="6" data-order="12">
+                                <span class="skill-orb-icon"><i class="devicon-redis-plain"></i></span>
+                                <div class="skill-orb-text">
+                                    <strong>Redis & Caching</strong>
+                                    <span>Low-Latency Pipelines</span>
+                                </div>
+                            </div>
+                            <div class="skill-orb skill-cloud" data-side="right" data-slot="6" data-order="13">
+                                <span class="skill-orb-icon"><i class="devicon-postman-plain"></i></span>
+                                <div class="skill-orb-text">
+                                    <strong>Postman & Render</strong>
+                                    <span>Testing & Cloud Hosting</span>
+                                </div>
+                            </div>
+                            <div class="skill-orb skill-cs" data-side="left" data-slot="7" data-order="14">
+                                <span class="skill-orb-icon"><i data-lucide="cpu"></i></span>
+                                <div class="skill-orb-text">
+                                    <strong>DSA · OOP · DBMS</strong>
+                                    <span>Core Computer Science</span>
+                                </div>
+                            </div>
+                            <div class="skill-orb skill-cs" data-side="right" data-slot="7" data-order="15">
+                                <span class="skill-orb-icon"><i data-lucide="lightbulb"></i></span>
+                                <div class="skill-orb-text">
+                                    <strong>System Design & Problem Solving</strong>
+                                    <span>Scalable Architectures</span>
+                                </div>
                             </div>
                         </div>
-                        <p class="avatar-drag-hint">
-                            <i data-lucide="move-horizontal" style="width: 15px; height: 15px;"></i>
-                            Scroll down or drag to spin 360°
-                        </p>
+
+                        <!-- Center: Interactive 3D Spatial Stage -->
+                        <div class="avatar-stage-wrap" id="avatar-stage-wrap" aria-label="Interactive 3D Avatar of Arpit Mahajan">
+                            <div class="avatar-space-scene" id="avatar-space-scene">
+                                <!-- Ambient Backlit Halo -->
+                                <div class="avatar-aura-glow"></div>
+
+                                <!-- Layer 1: Back Orbital Rings (Behind the 3D Avatar) -->
+                                <div class="avatar-orbit avatar-orbit-back" id="avatar-orbit-back">
+                                    <span class="orbit-node"></span>
+                                </div>
+
+                                <!-- 3D Tilted Turntable Pedestal -->
+                                <div class="avatar-pedestal">
+                                    <div class="pedestal-disc" id="pedestal-disc"></div>
+                                    <div class="pedestal-ring-outer"></div>
+                                    <div class="pedestal-ring-inner"></div>
+                                    <div class="pedestal-shadow"></div>
+                                </div>
+
+                                <!-- Layer 2: Volumetric Cutout Canvas -->
+                                <div class="avatar-figure-layer">
+                                    <canvas id="avatar-3d-canvas" width="300" height="840"></canvas>
+                                </div>
+
+                                <!-- Layer 3: Front Orbital Arc (Passes in front for true 3D Z-depth) -->
+                                <div class="avatar-orbit avatar-orbit-front" id="avatar-orbit-front">
+                                    <span class="orbit-node orbit-node-front"></span>
+                                </div>
+
+                                <!-- Floating 3D HUD Pill -->
+                                <div class="avatar-hud-chip">
+                                    <span class="pulse-indicator"></span>
+                                    <span id="avatar-angle-badge">000°</span>
+                                    <span class="hud-divider">|</span>
+                                    <span>360° 3D</span>
+                                </div>
+                            </div>
+                            <p class="avatar-drag-hint">
+                                <i data-lucide="move-horizontal" style="width: 15px; height: 15px;"></i>
+                                Scroll down or drag to spin 360°
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -395,6 +514,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <!-- Custom Scripts -->
-    <script src="scripts/main.js?v=5.2"></script>
+    <script src="scripts/main.js?v=6.1"></script>
 </body>
 </html>
