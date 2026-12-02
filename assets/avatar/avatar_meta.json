@@ -1,0 +1,15 @@
+{
+  "totalFrames": 60,
+  "framesPerSheet": 10,
+  "numSheets": 6,
+  "frameWidth": 300,
+  "frameHeight": 840,
+  "sheets": [
+    "assets/avatar/avatar_sheet_0.webp",
+    "assets/avatar/avatar_sheet_1.webp",
+    "assets/avatar/avatar_sheet_2.webp",
+    "assets/avatar/avatar_sheet_3.webp",
+    "assets/avatar/avatar_sheet_4.webp",
+    "assets/avatar/avatar_sheet_5.webp"
+  ]
+}

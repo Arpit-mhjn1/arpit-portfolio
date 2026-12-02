@@ -4,7 +4,7 @@ lucide.createIcons();
 // Custom Cursor
 const cursorDot = document.querySelector('.cursor-dot');
 const cursorOutline = document.querySelector('.cursor-outline');
-const interactiveElements = document.querySelectorAll('a, button, input, textarea, .project-card, .icon-btn, .iso-key');
+const interactiveElements = document.querySelectorAll('a, button, input, textarea, .project-card, .icon-btn, .iso-key, .avatar-stage-wrap');
 
 let lastX = 0;
 let lastY = 0;
@@ -635,3 +635,158 @@ if (holoCard && holoCardInner) {
         });
     });
 }
+
+// =========================================
+// 3D Volumetric Avatar Turntable (Scroll-Driven 360° Spin)
+// =========================================
+(function initVolumetricAvatar3D() {
+    const section = document.getElementById('avatar-showcase');
+    const stageWrap = document.getElementById('avatar-stage-wrap');
+    const sceneEl = document.getElementById('avatar-space-scene');
+    const canvas = document.getElementById('avatar-3d-canvas');
+    if (!section || !stageWrap || !sceneEl || !canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    const angleBadge = document.getElementById('avatar-angle-badge');
+
+    const CONFIG = {
+        totalFrames: 60,
+        framesPerSheet: 10,
+        numSheets: 6,
+        frameWidth: 300,
+        frameHeight: 840
+    };
+
+    const sheets = [];
+    const sheetReady = new Array(CONFIG.numSheets).fill(false);
+
+    // State: scrollAngle (0..360) + manual drag offset
+    let scrollAngle = 0;
+    let manualOffset = 0;
+    let targetManualOffset = 0;
+    let isDraggingAvatar = false;
+    let dragStartX = 0;
+    let dragStartOffset = 0;
+    let lastDrawIndex = -1;
+    let lastRenderedDeg = null;
+
+    function normalizeDeg(deg) {
+        return ((deg % 360) + 360) % 360;
+    }
+
+    function drawFrameByAngle(rawDeg, forceRedraw = false) {
+        const deg = normalizeDeg(rawDeg);
+        const frameFloat = (deg / 360) * CONFIG.totalFrames;
+        const frameIdx = Math.floor(frameFloat) % CONFIG.totalFrames;
+        const sheetIdx = Math.floor(frameIdx / CONFIG.framesPerSheet);
+        const colIdx = frameIdx % CONFIG.framesPerSheet;
+
+        if (forceRedraw || lastRenderedDeg === null || Math.abs(deg - lastRenderedDeg) > 0.01) {
+            lastRenderedDeg = deg;
+            const roundedDeg = Math.round(deg);
+            sceneEl.style.setProperty('--avatar-deg', deg.toFixed(2));
+            if (angleBadge) angleBadge.textContent = `${String(roundedDeg).padStart(3, '0')}°`;
+        }
+
+        // Draw crisp sprite frame if its sheet is decoded (fallback to closest loaded sheet)
+        let drawSheetIdx = sheetIdx;
+        let drawColIdx = colIdx;
+        if (!sheetReady[drawSheetIdx]) {
+            if (sheetReady[0]) {
+                drawSheetIdx = 0;
+                drawColIdx = 0;
+            } else {
+                return;
+            }
+        }
+
+        if (!forceRedraw && frameIdx === lastDrawIndex && drawSheetIdx === sheetIdx) return;
+        lastDrawIndex = (drawSheetIdx === sheetIdx) ? frameIdx : -1;
+
+        ctx.clearRect(0, 0, CONFIG.frameWidth, CONFIG.frameHeight);
+        ctx.drawImage(
+            sheets[drawSheetIdx],
+            drawColIdx * CONFIG.frameWidth,
+            0,
+            CONFIG.frameWidth,
+            CONFIG.frameHeight,
+            0,
+            0,
+            CONFIG.frameWidth,
+            CONFIG.frameHeight
+        );
+    }
+
+    // Load Sheet 0 immediately for instant front portrait, then remaining sheets
+    for (let s = 0; s < CONFIG.numSheets; s++) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => {
+            sheetReady[s] = true;
+            drawFrameByAngle(scrollAngle + manualOffset, true);
+        };
+        img.src = `assets/avatar/avatar_sheet_${s}.webp`;
+        sheets.push(img);
+    }
+
+    // GSAP ScrollTrigger: Spin full 360° smoothly as user scrolls down toward Skills
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        const scrollState = { deg: 0 };
+        gsap.to(scrollState, {
+            deg: 360,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: section,
+                start: 'top 25%',
+                end: 'bottom 96%',
+                scrub: 0.25,
+                onUpdate: () => {
+                    scrollAngle = scrollState.deg;
+                }
+            }
+        });
+    }
+
+    // Smooth Render Loop (interpolates drag easing)
+    function tick() {
+        manualOffset += (targetManualOffset - manualOffset) * 0.14;
+        if (Math.abs(targetManualOffset - manualOffset) < 0.02) {
+            manualOffset = targetManualOffset;
+        }
+
+        drawFrameByAngle(scrollAngle + manualOffset);
+        requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    // Interactive Horizontal Drag-to-Spin + 3D Stage Tilt Parallax
+    stageWrap.addEventListener('pointerdown', (e) => {
+        isDraggingAvatar = true;
+        dragStartX = e.clientX;
+        dragStartOffset = targetManualOffset;
+        stageWrap.setPointerCapture(e.pointerId);
+    });
+
+    stageWrap.addEventListener('pointermove', (e) => {
+        const rect = stageWrap.getBoundingClientRect();
+        const pctX = (e.clientX - rect.left) / rect.width - 0.5;
+        const pctY = (e.clientY - rect.top) / rect.height - 0.5;
+
+        sceneEl.style.transform = `rotateY(${(pctX * 14).toFixed(2)}deg) rotateX(${(-pctY * 8).toFixed(2)}deg)`;
+
+        if (isDraggingAvatar) {
+            const deltaX = e.clientX - dragStartX;
+            targetManualOffset = dragStartOffset + deltaX * 0.65;
+        }
+    });
+
+    const stopDrag = () => {
+        isDraggingAvatar = false;
+    };
+    stageWrap.addEventListener('pointerup', stopDrag);
+    stageWrap.addEventListener('pointercancel', stopDrag);
+    stageWrap.addEventListener('mouseleave', () => {
+        isDraggingAvatar = false;
+        sceneEl.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+})();

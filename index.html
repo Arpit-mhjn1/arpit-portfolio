@@ -12,8 +12,10 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Devicon Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <!-- Preload 3D Avatar Opening Frame -->
+    <link rel="preload" as="image" href="assets/avatar/avatar_sheet_0.webp">
     <!-- Custom Styles -->
-    <link rel="stylesheet" href="styles/main.css?v=4.1">
+    <link rel="stylesheet" href="styles/main.css?v=5.1">
 </head>
 <body>
     <!-- Realistic Morning Background (Light Mode) -->
@@ -116,6 +118,56 @@
                                 <span>Aspiring Software Engineer</span>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3D Volumetric Avatar Section (Scroll-Driven 360° Turntable) -->
+        <section id="avatar-showcase" class="avatar-section">
+            <div class="avatar-sticky-stage">
+                <div class="avatar-showcase-inner">
+                    <!-- Left: Interactive 3D Spatial Stage -->
+                    <div class="avatar-stage-wrap" id="avatar-stage-wrap" aria-label="Interactive 3D Avatar of Arpit Mahajan">
+                        <div class="avatar-space-scene" id="avatar-space-scene">
+                            <!-- Ambient Backlit Halo -->
+                            <div class="avatar-aura-glow"></div>
+
+                            <!-- Layer 1: Back Orbital Rings (Behind the 3D Avatar) -->
+                            <div class="avatar-orbit avatar-orbit-back" id="avatar-orbit-back">
+                                <span class="orbit-node"></span>
+                            </div>
+
+                            <!-- 3D Tilted Turntable Pedestal -->
+                            <div class="avatar-pedestal">
+                                <div class="pedestal-disc" id="pedestal-disc"></div>
+                                <div class="pedestal-ring-outer"></div>
+                                <div class="pedestal-ring-inner"></div>
+                                <div class="pedestal-shadow"></div>
+                            </div>
+
+                            <!-- Layer 2: Volumetric Cutout Canvas -->
+                            <div class="avatar-figure-layer">
+                                <canvas id="avatar-3d-canvas" width="300" height="840"></canvas>
+                            </div>
+
+                            <!-- Layer 3: Front Orbital Arc (Passes in front for true 3D Z-depth) -->
+                            <div class="avatar-orbit avatar-orbit-front" id="avatar-orbit-front">
+                                <span class="orbit-node orbit-node-front"></span>
+                            </div>
+
+                            <!-- Floating 3D HUD Pill -->
+                            <div class="avatar-hud-chip">
+                                <span class="pulse-indicator"></span>
+                                <span id="avatar-angle-badge">000°</span>
+                                <span class="hud-divider">|</span>
+                                <span>360° 3D</span>
+                            </div>
+                        </div>
+                        <p class="avatar-drag-hint">
+                            <i data-lucide="move-horizontal" style="width: 15px; height: 15px;"></i>
+                            Scroll down or drag to spin 360°
+                        </p>
                     </div>
                 </div>
             </div>
@@ -343,6 +395,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <!-- Custom Scripts -->
-    <script src="scripts/main.js"></script>
+    <script src="scripts/main.js?v=5.1"></script>
 </body>
 </html>
