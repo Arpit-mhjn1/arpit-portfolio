@@ -132,6 +132,7 @@ if (themeToggle) {
 
 // GSAP Animations
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 // Initial Load Animations
 const tl = gsap.timeline();
@@ -664,11 +665,23 @@ if (holoCard && holoCardInner) {
     let scrollAngle = 0;
     let manualOffset = 0;
     let targetManualOffset = 0;
+    let isPointerDown = false;
     let isDraggingAvatar = false;
     let dragStartX = 0;
+    let dragStartY = 0;
     let dragStartOffset = 0;
     let lastDrawIndex = -1;
     let lastRenderedDeg = null;
+
+    // Keep --nav-h synced with exact navbar height so mobile sticky stage never overlaps
+    const navbarEl = document.querySelector('.navbar');
+    function syncNavbarHeight() {
+        if (navbarEl) {
+            document.documentElement.style.setProperty('--nav-h', `${navbarEl.offsetHeight}px`);
+        }
+    }
+    syncNavbarHeight();
+    window.addEventListener('resize', syncNavbarHeight, { passive: true });
 
     function normalizeDeg(deg) {
         return ((deg % 360) + 360) % 360;
@@ -759,33 +772,55 @@ if (holoCard && holoCardInner) {
     }
     requestAnimationFrame(tick);
 
-    // Interactive Horizontal Drag-to-Spin + 3D Stage Tilt Parallax
+    // Interactive Horizontal Drag-to-Spin + Desktop Mouse 3D Stage Tilt Parallax
     stageWrap.addEventListener('pointerdown', (e) => {
-        isDraggingAvatar = true;
+        isPointerDown = true;
+        isDraggingAvatar = e.pointerType === 'mouse';
         dragStartX = e.clientX;
+        dragStartY = e.clientY;
         dragStartOffset = targetManualOffset;
-        stageWrap.setPointerCapture(e.pointerId);
+        if (e.pointerType === 'mouse') {
+            try { stageWrap.setPointerCapture(e.pointerId); } catch (_) {}
+        }
     });
 
     stageWrap.addEventListener('pointermove', (e) => {
-        const rect = stageWrap.getBoundingClientRect();
-        const pctX = (e.clientX - rect.left) / rect.width - 0.5;
-        const pctY = (e.clientY - rect.top) / rect.height - 0.5;
+        if (e.pointerType === 'mouse') {
+            const rect = stageWrap.getBoundingClientRect();
+            const pctX = (e.clientX - rect.left) / rect.width - 0.5;
+            const pctY = (e.clientY - rect.top) / rect.height - 0.5;
+            sceneEl.style.transform = `rotateY(${(pctX * 14).toFixed(2)}deg) rotateX(${(-pctY * 8).toFixed(2)}deg)`;
+        }
 
-        sceneEl.style.transform = `rotateY(${(pctX * 14).toFixed(2)}deg) rotateX(${(-pctY * 8).toFixed(2)}deg)`;
+        if (!isPointerDown) return;
+
+        const deltaX = e.clientX - dragStartX;
+        const deltaY = e.clientY - dragStartY;
+
+        if (!isDraggingAvatar) {
+            if (Math.abs(deltaY) > 10 && Math.abs(deltaY) > Math.abs(deltaX)) {
+                isPointerDown = false;
+                return;
+            }
+            if (Math.abs(deltaX) > 8 && Math.abs(deltaX) >= Math.abs(deltaY)) {
+                isDraggingAvatar = true;
+                try { stageWrap.setPointerCapture(e.pointerId); } catch (_) {}
+            }
+        }
 
         if (isDraggingAvatar) {
-            const deltaX = e.clientX - dragStartX;
             targetManualOffset = dragStartOffset + deltaX * 0.65;
         }
     });
 
     const stopDrag = () => {
+        isPointerDown = false;
         isDraggingAvatar = false;
     };
     stageWrap.addEventListener('pointerup', stopDrag);
     stageWrap.addEventListener('pointercancel', stopDrag);
     stageWrap.addEventListener('mouseleave', () => {
+        isPointerDown = false;
         isDraggingAvatar = false;
         sceneEl.style.transform = 'rotateY(0deg) rotateX(0deg)';
     });

@@ -1005,8 +1005,9 @@ html:not(.dark) .isometric-keyboard {
 
 .avatar-sticky-stage {
     position: sticky;
-    top: 80px;
-    height: calc(100vh - 80px);
+    top: var(--nav-h, 80px);
+    height: calc(100vh - var(--nav-h, 80px));
+    height: calc(100dvh - var(--nav-h, 80px));
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1236,14 +1237,15 @@ html:not(.dark) #avatar-3d-canvas {
 
 @media (max-width: 968px) {
     .avatar-section {
-        min-height: 175vh;
+        min-height: 165vh;
     }
     .avatar-sticky-stage {
-        top: 64px;
-        height: calc(100vh - 64px);
+        top: var(--nav-h, 114px);
+        height: calc(100vh - var(--nav-h, 114px));
+        height: calc(100dvh - var(--nav-h, 114px));
     }
     .avatar-space-scene {
-        height: clamp(340px, 60vh, 480px);
+        height: clamp(320px, 56dvh, 460px);
         width: 280px;
     }
     .avatar-orbit {
@@ -1264,7 +1266,23 @@ html:not(.dark) #avatar-3d-canvas {
 
 @media (max-width: 480px) {
     .avatar-space-scene {
-        height: clamp(300px, 56vh, 420px);
-        width: 240px;
+        height: clamp(270px, 50dvh, 390px);
+        width: 230px;
+    }
+    .avatar-orbit {
+        width: 215px;
+        height: 215px;
+    }
+    .avatar-pedestal {
+        width: 180px;
+        height: 180px;
+        margin-left: -90px;
+        margin-bottom: -68px;
+    }
+    .avatar-hud-chip {
+        top: 6px;
+        right: 0;
+        padding: 5px 10px;
+        font-size: 0.72rem;
     }
 }
