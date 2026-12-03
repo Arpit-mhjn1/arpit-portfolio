@@ -707,16 +707,17 @@ isoKeys.forEach(key => {
     const constellationEl = document.querySelector('.avatar-constellation-stage');
     const skillOrbs = Array.from(document.querySelectorAll('.skill-orb'));
 
-    // Staggered curved orbital arc anchors for left & right desktop flanks (8 slots per side)
+    // Disjoint 2-lane curved orbital arc anchors for left & right desktop flanks (9 slots per side -> zero overlap)
     const DESKTOP_ARC_SLOTS = [
-        { x: 275, y: -205, z: 20 },
-        { x: 375, y: -145, z: -15 },
-        { x: 300, y: -85,  z: 35 },
-        { x: 405, y: -25,  z: 0 },
-        { x: 400, y: 38,   z: 30 },
-        { x: 300, y: 98,   z: -20 },
-        { x: 370, y: 158,  z: 25 },
-        { x: 270, y: 215,  z: 10 }
+        { x: 455, y: -200, z: 20 },
+        { x: 245, y: -150, z: -15 },
+        { x: 470, y: -100, z: 35 },
+        { x: 255, y: -50,  z: 0 },
+        { x: 475, y: 0,    z: 30 },
+        { x: 255, y: 50,   z: -20 },
+        { x: 470, y: 100,  z: 25 },
+        { x: 245, y: 150,  z: -10 },
+        { x: 455, y: 200,  z: 15 }
     ];
 
     function clamp01(v) {
@@ -727,41 +728,42 @@ isoKeys.forEach(key => {
         return 1 - Math.pow(1 - t, 3);
     }
 
-    function getOrbEmergence(order, progress) {
-        const revealStart = (order / 16) * 0.36;
+    function getOrbEmergence(order, total, progress) {
+        const revealStart = (order / Math.max(total, 1)) * 0.36;
         return easeOutCubic(clamp01((progress + 0.04 - revealStart) / 0.20));
     }
 
     function updateSkillsFlow(nowMs) {
-        if (!skillOrbs.length) return;
+        const totalOrbs = skillOrbs.length;
+        if (!totalOrbs) return;
         const isMobile = window.innerWidth <= 968;
         const progress = clamp01(scrollAngle / 360);
         const rotRad = ((scrollAngle + manualOffset) * Math.PI) / 180;
         const timeSec = nowMs * 0.001;
 
         if (!isMobile && constellationEl) {
-            const cw = constellationEl.clientWidth || 1100;
+            const cw = constellationEl.clientWidth || 1160;
             const ch = constellationEl.clientHeight || 620;
-            // Scale cleanly so pills fit inside 1024px-1440px viewports without clipping or overlapping avatar
-            const scaleX = Math.min(1.08, Math.max(0.68, (cw - 260) / 860));
-            const scaleY = Math.min(1.05, Math.max(0.68, (ch - 80) / 500));
+            // Scale cleanly so outer lane clears 100vw and inner lane clears centered avatar
+            const scaleX = Math.min(1.06, Math.max(0.76, cw / 1180));
+            const scaleY = Math.min(1.06, Math.max(0.68, (ch - 70) / 480));
 
-            for (let i = 0; i < skillOrbs.length; i++) {
+            for (let i = 0; i < totalOrbs; i++) {
                 const orb = skillOrbs[i];
                 const side = orb.dataset.side === 'left' ? -1 : 1;
                 const slotIdx = Number(orb.dataset.slot) || 0;
                 const order = Number(orb.dataset.order) || 0;
                 const anchor = DESKTOP_ARC_SLOTS[slotIdx] || DESKTOP_ARC_SLOTS[0];
-                const eased = getOrbEmergence(order, progress);
+                const eased = getOrbEmergence(order, totalOrbs, progress);
 
-                // Base target position along flanking arcs
+                // Base target position along non-overlapping 2-lane flanking arcs
                 const targetX = side * anchor.x * scaleX;
                 const targetY = anchor.y * scaleY;
 
-                // Smooth entry trajectory spiraling outward from avatar aura + scroll-linked orbital current
+                // Smooth entry trajectory spiraling outward from avatar aura + gentle orbital current
                 const spinFlowPhase = order * 0.72 + rotRad * 1.35 + timeSec * 1.15;
-                const flowX = Math.cos(spinFlowPhase) * 11 * eased;
-                const flowY = Math.sin(spinFlowPhase * 1.1) * 13 * eased;
+                const flowX = Math.cos(spinFlowPhase) * 7 * eased;
+                const flowY = Math.sin(spinFlowPhase * 1.1) * 8 * eased;
 
                 // Pre-emergence tucked state slightly closer to central spine & lower
                 const curX = targetX * (0.35 + 0.65 * eased) + flowX;
@@ -774,11 +776,11 @@ isoKeys.forEach(key => {
             }
         } else {
             // Mobile: clean grid beneath compact avatar with alternating left/right emergence & gentle vertical wave
-            for (let i = 0; i < skillOrbs.length; i++) {
+            for (let i = 0; i < totalOrbs; i++) {
                 const orb = skillOrbs[i];
                 const side = orb.dataset.side === 'left' ? -1 : 1;
                 const order = Number(orb.dataset.order) || 0;
-                const eased = getOrbEmergence(order, progress);
+                const eased = getOrbEmergence(order, totalOrbs, progress);
 
                 const wavePhase = order * 0.65 + rotRad * 1.2 + timeSec * 1.2;
                 const floatY = Math.sin(wavePhase) * 3.5 * eased;
