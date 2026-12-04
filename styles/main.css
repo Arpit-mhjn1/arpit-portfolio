@@ -585,12 +585,78 @@ html:not(.dark) .secondary-btn:hover {
 }
 
 /* Contact Section */
-.contact-container {
-    max-width: 600px;
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    gap: 2.25rem;
+    max-width: 1060px;
     margin: 0 auto;
+    width: 100%;
+    align-items: stretch;
+}
+
+.contact-container {
     padding: 2.5rem;
     border-radius: 16px;
     width: 100%;
+    height: 100%;
+}
+
+.contact-photo-tile {
+    border-radius: 16px;
+    padding: 0.85rem;
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    display: flex;
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.contact-photo-tile:hover {
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+}
+
+.contact-photo-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.contact-photo-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.contact-photo-tile:hover .contact-photo-img {
+    transform: scale(1.03);
+}
+
+@media (max-width: 900px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        gap: 1.75rem;
+    }
+
+    .contact-photo-tile {
+        min-height: 0;
+    }
+
+    .contact-photo-frame {
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
 }
 
 .form-group {
@@ -835,6 +901,9 @@ html:not(.dark) .isometric-keyboard {
     .hero-section {
         padding-top: 155px;
     }
+    .contact-section {
+        padding-top: 135px;
+    }
     .subtitle {
         font-size: 0.7rem;
         letter-spacing: 0.14em;
@@ -867,6 +936,10 @@ html:not(.dark) .isometric-keyboard {
     
     .contact-container {
         padding: 1.5rem;
+    }
+
+    .contact-photo-tile {
+        padding: 0.65rem;
     }
 }
 
