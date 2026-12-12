@@ -72,12 +72,22 @@ A glassmorphic timeline rail with color-coded accent nodes and GSAP scroll revea
 
 ---
 
-### 🚀 8. Selected Projects Showcase
-Interactive project cards with live demo links, GitHub repositories, and full tech stack tags:
-1. **Loan Application Management System:** Enterprise Java & Spring Boot application.
-2. **AI Interview Coach:** Real-time AI-driven interview simulation and feedback platform.
-3. **Campus Event Management System:** Full-stack event platform deployed live on Railway (`https://divine-amazement-production-237d.up.railway.app/`).
-4. **Dynamic Developer Portfolio:** This interactive web application.
+### 🚀 8. Selected Projects Showcase & Jelly Scroll Physics
+Editorial alternating case-study rows (`11` projects) with category filters (`All (11)`, `AI & ML (5)`, `Full-Stack (3)`, `Web & UI (3)`), an expand/collapse toggle (`Show All 11 Projects`), and tactile **Jelly Scroll** physics:
+- **Jelly Scroll Spring Physics:** Cards subtly skew (`skewY`), tilt (`rotateX`), lag (`translate3d`), and conserve volume (`scaleX`/`scaleY`) in response to scroll velocity, acceleration, and deceleration via a soft-knee `Math.tanh` response curve, settling smoothly when scrolling stops.
+- **Performance & Accessibility Guards:** Runs `requestAnimationFrame` on demand (shutting down completely at rest), scopes `will-change: transform` only to actively flexing cards, and automatically falls back to crisp static cards on mobile/touch devices (`<= 768px` or coarse pointer), `prefers-reduced-motion: reduce`, constrained hardware, and sustained low-FPS frames.
+- **Featured Builds:**
+  1. **ClearSpeak** (*AI & Computer Vision*) — Real-time ISL translator powered by MediaPipe & AI (`https://clear-speak-iota.vercel.app`).
+  2. **CrimsonVault** (*Enterprise FinTech*) — Java & Spring Boot loan application management platform (`https://crimsonvault-api.vercel.app/`).
+  3. **AI Interview Coach** (*Generative AI*) — Groq Llama 3 mock interview coach (`https://ainterviewpreperation.streamlit.app/`).
+  4. **Campus Event Management** (*Full-Stack Web*) — Campus event tracking platform (`https://edc-event-manager-1.onrender.com`).
+  5. **Dropix** (*Cloud Storage App*) — Cloud file-sharing app with auth (`https://dropix-6267.onrender.com/`).
+  6. **Design Hub** (*UI / UX Platform*) — Creative portfolio and asset showcase (`https://thedesignhub.my.canva.site/`).
+  7. **Algerian Forest Fire Prediction** (*Machine Learning*) — Scikit-learn predictive risk model (`https://algerian-forest-fire-prediction1.streamlit.app/`).
+  8. **News Application** (*Android / API*) — Real-time Java/XML RESTful news aggregator (`https://github.com/Arpit-mhjn1/News-Application`).
+  9. **Stock Prediction** (*Data Science*) — Market trend forecasting notebook (Pandas).
+  10. **Movie Rating Prediction** (*Machine Learning*) — Personalized rating prediction model (Scikit-learn/Python).
+  11. **Library Management System** (*Web Application*) — Web-based library inventory & borrowing tracker (`https://github.com/Arpit-mhjn1/Library-Management-System`).
 
 ---
 
