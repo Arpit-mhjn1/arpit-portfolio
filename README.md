@@ -14,7 +14,7 @@ Featuring a centered editorial hero layout (**Cormorant Garamond** & **Plus Jaka
 - **Editorial Font Pairing:** Combines **Cormorant Garamond** display headlines with **Outfit** headings and **Plus Jakarta Sans** UI/body typography.
 - **Centered Hero Stage:** Clean, distraction-free hero presentation with smooth GSAP reveal animations.
 
-### 🌌 1. Live Solar System Orrery & Cosmic Background
+### 🌌 2. Live Solar System Orrery & Cosmic Background
 - **Real-Time HTML5 Canvas Engine:** Renders a continuous, high-performance cosmic background behind the entire application.
 - **The Sun & Concentric Orbits:** Anchored at the upper-right focal point with a dynamically pulsing solar corona and subtle elliptical orbital rings.
 - **All 8 Orbiting Solar System Planets:**
@@ -25,7 +25,18 @@ Featuring a centered editorial hero layout (**Cormorant Garamond** & **Plus Jaka
 
 ---
 
-### 🎹 2. Interactive 24-Key 3D Isometric Cyber Keyboard (Skills Deck)
+### 🌀 3. Scroll-Driven 360° 3D Volumetric Avatar & Flowing Skills Constellation
+- **60-Frame Spritesheet Turntable:** Renders a smooth 360° volumetric avatar (`6` WebP sprite sheets, `60` frames) driven by **GSAP ScrollTrigger** as you scroll, with a live `000° | 360° 3D` HUD badge.
+- **Interactive Drag & Tilt Parallax:** Click-and-drag (or swipe on touch devices) to spin the avatar 360°, paired with subtle desktop mouse 3D stage tilt parallax and layered back/front orbital arcs.
+- **18 Flowing Resume Skill Orbs:** Non-overlapping 2-lane curved orbital flanks emerge smoothly around the avatar, covering:
+  - **Languages & Core CS:** Python · C++ · Java, JavaScript · TypeScript, DSA · OOP · DBMS, System Design
+  - **AI & Data Science:** Generative AI & LLMs (Groq, LangChain, LlamaIndex), RAG Pipelines, Vector Search (Qdrant, pgvector), NLP & Scikit-learn, Pandas · NumPy · Power BI
+  - **Backend, Frontend & Cloud:** FastAPI · Flask · Node.js, React.js · Tailwind · CSS3, Celery & Async Workers, PostgreSQL · MySQL · SQL, Redis & Caching, Cloud Computing · AWS, Docker & Compose, Git & GitHub (350+ Contributions), Postman & Render
+- **Responsive Sticky Stage:** Uses `dvh` sizing, dynamic `--nav-h` clearance, and smart horizontal-vs-vertical touch swipe detection on mobile.
+
+---
+
+### 🎹 4. Interactive 24-Key 3D Isometric Cyber Keyboard (Skills Deck)
 - **True 3D Isometric Perspective:** 4 rows of 6 keys (`1-6`, `Q-Y`, `A-H`, `Z-N`) projected in 3D space (`rotateX(60deg) rotateZ(-45deg)`).
 - **Vibrant Rainbow Neon Palette:** Every single one of the 24 keys features a distinct, highly saturated popping color (Electric Cyan, Neon Rose, Kelly Green, Royal Azure, Golden Marigold, Hot Pink, etc.).
 - **Official Technology Logos:** Integrated using **Devicon**, **SimpleIcons**, custom **Inline SVGs**, and **Lucide Icons**:
