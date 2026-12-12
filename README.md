@@ -91,13 +91,19 @@ Editorial alternating case-study rows (`11` projects) with category filters (`Al
 
 ---
 
+### ✉️ 9. Contact Section & Portrait Tile
+- **Two-Column Contact Layout:** Glassmorphic FormSubmit contact form (`Full Name`, `Email Address`, `Your Message`) paired beside a framed portrait tile (`Arpit Mahajan.jpeg`) that stacks cleanly on mobile viewports.
+
+---
+
 ## 🛠️ Technology Stack & Architecture
 
 - **Core Structure:** Semantic HTML5
-- **Styling & Design System:** Vanilla CSS3 (Custom CSS Tokens, Variables, Isometric 3D Transforms, Glassmorphism)
-- **Logic & Animation Engine:** Modern ES6+ JavaScript, **GSAP (GreenSock Animation Platform)**
-- **Audio & Visual Engines:** **Web Audio API** (Custom Synthesizer), **HTML5 Canvas 2D API** (Solar System Orrery)
-- **Iconography:** Devicon CDN, SimpleIcons SVGs, Lucide Icons
+- **Styling & Design System:** Vanilla CSS3 (Custom CSS Tokens, Isometric 3D Transforms, Glassmorphism, responsive `dvh` / `clamp()` sizing, and `prefers-reduced-motion` / coarse-pointer fallbacks)
+- **Logic & Animation Engine:** Modern ES6+ JavaScript, **GSAP 3.12 + ScrollTrigger**, custom underdamped Jelly Scroll spring loop
+- **Audio & Visual Engines:** **Web Audio API** (Custom Synthesizer), **HTML5 Canvas 2D API** (Solar System Orrery & 60-frame WebP 3D Volumetric Avatar)
+- **Iconography & Fonts:** Devicon CDN, Lucide Icons, Inline SVGs, Google Fonts (**Cormorant Garamond**, **Outfit**, **Plus Jakarta Sans**)
+- **Forms & Hosting:** FormSubmit, GitHub Pages (`arpit-mhjn1.github.io/arpit-portfolio`)
 
 ---
 
