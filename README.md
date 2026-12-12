@@ -50,20 +50,29 @@ Featuring a centered editorial hero layout (**Cormorant Garamond** & **Plus Jaka
 
 ---
 
-### 🛸 3. Custom Liquid Jellyfish Cursor Physics
+### 🧭 5. Experience & Leadership Timeline (Designed in Figma)
+A glassmorphic timeline rail with color-coded accent nodes and GSAP scroll reveals showcasing internships and student leadership:
+1. **Python Development Intern — Cognifyz Technologies** (*Nov 2026 – Present · Remote*) — Python (Programming Language).
+2. **President — Entrepreneurship Development Cell, AGC** (*Jan 2024 – Present · AGC Campus*) — Leadership, Entrepreneurship.
+3. **Artificial Intelligence Intern — Codec Technologies India** (*Aug 2026 – Sep 2026 · Remote*) — Neural Networks, Pandas (Software), Agentic AI Development, Artificial Intelligence (AI), Deep Learning, NumPy, Python (Programming Language), Machine Learning, Data Visualization.
+4. **Campus Ambassador — Pregrad** (*Jun 2024 – Jul 2024 · Remote*) — Leadership, Communication.
+
+---
+
+### 🛸 6. Custom Liquid Jellyfish Cursor Physics
 - **Sleek Custom Floating Ring:** Features a crisp `56px` circular outline with a high-contrast `6px` center dot.
 - **Fluid Spring Physics:** Tracks mouse velocity and stretches dynamically during rapid movement.
 - **Interactive Hover Adaptation:** Smoothly scales up by 40% and glows brighter when hovering over buttons, cards, and 3D keys.
 
 ---
 
-### 🌓 4. Dual Theme Support (Dark & Light Modes)
+### 🌓 7. Dual Theme Support (Dark & Light Modes)
 - **Glassmorphism Design System:** Clean frosted-glass navigation bar, cards, and buttons.
 - **Instant Theme Switcher:** Seamless one-click toggle between sleek deep-space Dark Mode and crisp Light Mode.
 
 ---
 
-### 🚀 5. Selected Projects Showcase
+### 🚀 8. Selected Projects Showcase
 Interactive project cards with live demo links, GitHub repositories, and full tech stack tags:
 1. **Loan Application Management System:** Enterprise Java & Spring Boot application.
 2. **AI Interview Coach:** Real-time AI-driven interview simulation and feedback platform.
