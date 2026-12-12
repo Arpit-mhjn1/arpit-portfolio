@@ -111,8 +111,8 @@ Editorial alternating case-study rows (`11` projects) with category filters (`Al
 
 1. **Clone or Download the Repository:**
    ```bash
-   git clone https://github.com/Arpit-mhjn1/portfolio-project.git
-   cd portfolio-project
+   git clone https://github.com/Arpit-mhjn1/arpit-portfolio.git
+   cd arpit-portfolio
    ```
 2. **Open `index.html`:**
    Simply double-click `index.html` in any modern web browser (Chrome, Edge, Firefox, Safari) or use a local development server such as VS Code Live Server:
@@ -124,5 +124,6 @@ Editorial alternating case-study rows (`11` projects) with category filters (`Al
 
 ## 📬 Contact & Connect
 
+- **Live Portfolio:** [arpit-mhjn1.github.io/arpit-portfolio](https://arpit-mhjn1.github.io/arpit-portfolio/)
 - **GitHub:** [Arpit-mhjn1](https://github.com/Arpit-mhjn1)
 - **LinkedIn:** [Arpit Mahajan](https://www.linkedin.com/in/arpitmahajan10)
