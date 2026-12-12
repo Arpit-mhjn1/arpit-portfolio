@@ -1,12 +1,18 @@
 # Arpit Mahajan — Interactive 3D Developer Portfolio 🚀
 
-An ultra-modern, interactive, and visually immersive personal developer portfolio built for **Arpit Mahajan** (*Aspiring Software Engineer | Java & Spring Boot Developer | AI & Machine Learning Enthusiast*). 
+**Live Site:** [https://arpit-mhjn1.github.io/arpit-portfolio/](https://arpit-mhjn1.github.io/arpit-portfolio/)
 
-Featuring real-time celestial simulations, a 24-key interactive 3D isometric musical keyboard, custom liquid cursor physics, and sleek glassmorphic UI.
+An ultra-modern, interactive, and visually immersive personal developer portfolio built for **Arpit Mahajan** (*Aspiring Software Engineer | Java & Spring Boot Developer | AI & Machine Learning Enthusiast*).
+
+Featuring a centered editorial hero layout (**Cormorant Garamond** & **Plus Jakarta Sans**), real-time celestial simulations, a scroll-driven 360° 3D volumetric avatar with flowing resume skills, a 24-key interactive 3D isometric musical keyboard, a Figma-designed Experience timeline, Jelly Scroll project cards, custom liquid cursor physics, and sleek glassmorphic UI.
 
 ---
 
 ## 🌟 Key Features & Highlights
+
+### ✨ 1. Centered Hero & Editorial Typography
+- **Editorial Font Pairing:** Combines **Cormorant Garamond** display headlines with **Outfit** headings and **Plus Jakarta Sans** UI/body typography.
+- **Centered Hero Stage:** Clean, distraction-free hero presentation with smooth GSAP reveal animations.
 
 ### 🌌 1. Live Solar System Orrery & Cosmic Background
 - **Real-Time HTML5 Canvas Engine:** Renders a continuous, high-performance cosmic background behind the entire application.
