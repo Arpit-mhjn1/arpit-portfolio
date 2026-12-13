@@ -6,7 +6,7 @@ if (typeof lucide !== 'undefined') {
 // Custom Cursor
 const cursorDot = document.querySelector('.cursor-dot');
 const cursorOutline = document.querySelector('.cursor-outline');
-const interactiveElements = document.querySelectorAll('a, button, input, textarea, .case-study-card, .filter-pill, .projects-toggle-btn, .experience-card, .contact-photo-tile, .icon-btn, .iso-key, .avatar-stage-wrap, .skill-orb');
+const interactiveElements = document.querySelectorAll('a, button, input, textarea, .split-project-card, .filter-pill, .projects-toggle-btn, .experience-card, .contact-photo-tile, .icon-btn, .iso-key, .avatar-stage-wrap, .skill-orb');
 
 let lastX = 0;
 let lastY = 0;
@@ -871,13 +871,13 @@ isoKeys.forEach(key => {
 })();
 
 // =========================================
-// Projects Showcase: Category Filters + Jelly Scroll Physics
+// Projects Showcase: Category Filters + Smooth Transitions
 // =========================================
-(function initProjectsAndJellyScroll() {
-    const stack = document.getElementById('projects-case-stack');
-    if (!stack) return;
+(function initProjectsShowcase() {
+    const grid = document.getElementById('projects-split-grid');
+    if (!grid) return;
 
-    const wraps = Array.from(stack.querySelectorAll('.project-case-wrap'));
+    const wraps = Array.from(grid.querySelectorAll('.project-split-wrap'));
     const filterButtons = Array.from(document.querySelectorAll('.projects-filters .filter-pill'));
     const toggleBtn = document.getElementById('projects-toggle-btn');
     const toggleLabel = document.getElementById('projects-toggle-label');
@@ -885,118 +885,41 @@ isoKeys.forEach(key => {
     let activeFilter = 'all';
     let isExpanded = false;
 
-    const matchMQ = (q) => (window.matchMedia ? window.matchMedia(q) : null);
-    const reducedMotionQuery = matchMQ('(prefers-reduced-motion: reduce)');
-    const coarsePointerQuery = matchMQ('(hover: none) and (pointer: coarse)');
-    const mobileViewportQuery = matchMQ('(max-width: 768px)');
-
-    const nav = typeof navigator !== 'undefined' ? navigator : {};
-    const hardwareConstrained =
-        (typeof nav.hardwareConcurrency === 'number' && nav.hardwareConcurrency > 0 && nav.hardwareConcurrency <= 2) ||
-        (typeof nav.deviceMemory === 'number' && nav.deviceMemory > 0 && nav.deviceMemory <= 2) ||
-        Boolean(nav.connection && nav.connection.saveData);
-
-    let slowDeviceDisabled = false;
+    const reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     const isReducedMotion = () => Boolean(reducedMotionQuery && reducedMotionQuery.matches);
 
-    function shouldEnableJellyScroll() {
-        if (slowDeviceDisabled || hardwareConstrained) return false;
-        if (isReducedMotion()) return false;
-        if (coarsePointerQuery && coarsePointerQuery.matches) return false;
-        if ((mobileViewportQuery && mobileViewportQuery.matches) || window.innerWidth <= 768) return false;
-        return true;
-    }
+    function animateVisibleCards(targets, delayStep = 0.055) {
+        if (!targets.length || isReducedMotion()) return;
 
-    const clamp = (val, min, max) => (val < min ? min : val > max ? max : val);
-
-    // Underdamped spring state per card
-    const jellyStates = wraps.map((wrap) => ({
-        wrap,
-        card: wrap.querySelector('.jelly-card'),
-        active: false,
-        skew: 0,
-        skewVel: 0,
-        rotateX: 0,
-        rotateXVel: 0,
-        shiftY: 0,
-        shiftYVel: 0,
-        scaleY: 1,
-        scaleYVel: 0
-    }));
-
-    let jellyEnabled = shouldEnableJellyScroll();
-    let rafId = null;
-    let lastScrollY = window.scrollY || window.pageYOffset || 0;
-    let smoothVel = 0;
-    let lastFrameTime = 0;
-    let isWakingFrame = true;
-    let activeFrameCount = 0;
-    let slowFrameStreak = 0;
-
-    function resetJellyCards() {
-        if (rafId !== null) {
-            cancelAnimationFrame(rafId);
-            rafId = null;
+        if (typeof gsap !== 'undefined') {
+            gsap.killTweensOf(targets);
+            gsap.fromTo(
+                targets,
+                { y: 20, opacity: 0, scale: 0.985 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    scale: 1,
+                    duration: 0.45,
+                    stagger: delayStep,
+                    ease: 'power3.out',
+                    clearProps: 'transform,opacity'
+                }
+            );
+            return;
         }
-        smoothVel = 0;
-        lastScrollY = window.scrollY || window.pageYOffset || 0;
-        for (let i = 0; i < jellyStates.length; i++) {
-            const st = jellyStates[i];
-            st.skew = 0;
-            st.skewVel = 0;
-            st.rotateX = 0;
-            st.rotateXVel = 0;
-            st.shiftY = 0;
-            st.shiftYVel = 0;
-            st.scaleY = 1;
-            st.scaleYVel = 0;
-            if (st.card) {
-                st.card.classList.remove('is-jelly-active');
-                if (st.card.style.transform) st.card.style.transform = '';
-            }
-            st.active = false;
-        }
-    }
 
-    function ensureLoopRunning() {
-        if (!jellyEnabled || rafId !== null || document.hidden) return;
-        isWakingFrame = true;
-        activeFrameCount = 0;
-        slowFrameStreak = 0;
-        lastFrameTime = performance.now();
-        rafId = requestAnimationFrame(updateJellyScroll);
-    }
-
-    function syncJellyCapability() {
-        const nextEnabled = shouldEnableJellyScroll();
-        if (nextEnabled === jellyEnabled) return;
-        jellyEnabled = nextEnabled;
-        if (!jellyEnabled) {
-            resetJellyCards();
-        } else {
-            lastScrollY = window.scrollY || window.pageYOffset || 0;
-            smoothVel = 0;
-        }
-    }
-
-    function kickJelly(impulse = 0.75) {
-        if (!jellyEnabled) return;
-        let visibleIdx = 0;
-        jellyStates.forEach((st) => {
-            if (!st.card || st.wrap.classList.contains('is-hidden')) return;
-            const stagger = 1 + (visibleIdx % 4) * 0.08;
-            st.skewVel += impulse * 0.45 * stagger;
-            st.rotateXVel += -impulse * 0.3 * stagger;
-            st.shiftYVel += -impulse * 1.4 * stagger;
-            st.scaleYVel += Math.abs(impulse) * 0.004;
-            visibleIdx++;
+        // Pure CSS fallback transition when GSAP is unavailable
+        targets.forEach((el, idx) => {
+            el.classList.remove('is-entering');
+            el.style.animationDelay = `${Math.min(idx * 45, 240)}ms`;
+            void el.offsetWidth;
+            el.classList.add('is-entering');
         });
-        ensureLoopRunning();
     }
 
-    function applyFilterAndLayout(animateNew = true) {
-        const newlyShown = [];
-        let visibleIdx = 0;
+    function applyFilterAndLayout(animateCards = true, animateAllMatches = false) {
+        const toAnimate = [];
 
         wraps.forEach((wrap) => {
             const cat = wrap.dataset.category;
@@ -1007,14 +930,8 @@ isoKeys.forEach(key => {
             const wasHidden = wrap.classList.contains('is-hidden');
             wrap.classList.toggle('is-hidden', !shouldShow);
 
-            const card = wrap.querySelector('.case-study-card');
-            if (shouldShow) {
-                if (card) card.classList.toggle('is-flipped', visibleIdx % 2 === 1);
-                visibleIdx++;
-                if (wasHidden && animateNew) newlyShown.push(wrap);
-            } else if (card) {
-                card.classList.remove('is-jelly-active');
-                if (card.style.transform) card.style.transform = '';
+            if (shouldShow && animateCards && (animateAllMatches || wasHidden)) {
+                toAnimate.push(wrap);
             }
         });
 
@@ -1027,16 +944,8 @@ isoKeys.forEach(key => {
             }
         }
 
-        if (animateNew && newlyShown.length && typeof gsap !== 'undefined' && !isReducedMotion()) {
-            gsap.fromTo(
-                newlyShown,
-                { y: 36, opacity: 0 },
-                { y: 0, opacity: 1, duration: 0.55, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity' }
-            );
-        }
-
-        if (animateNew) {
-            kickJelly(0.75);
+        if (toAnimate.length) {
+            animateVisibleCards(toAnimate);
         }
 
         if (typeof ScrollTrigger !== 'undefined') {
@@ -1054,202 +963,41 @@ isoKeys.forEach(key => {
                 b.classList.toggle('active', isActive);
                 b.setAttribute('aria-selected', String(isActive));
             });
-            applyFilterAndLayout(true);
+            applyFilterAndLayout(true, true);
         });
     });
 
     if (toggleBtn) {
         toggleBtn.addEventListener('click', () => {
             isExpanded = !isExpanded;
-            applyFilterAndLayout(true);
+            applyFilterAndLayout(true, false);
         });
     }
 
     // Initial layout setup
     applyFilterAndLayout(false);
 
-    // Subtle scroll entrance on initially visible cards
+    // Smooth scroll entrance on initially visible cards
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && !isReducedMotion()) {
         wraps.filter((w) => !w.classList.contains('is-hidden')).forEach((wrap, idx) => {
             gsap.fromTo(
                 wrap,
-                { y: 60, opacity: 0 },
+                { y: 32, opacity: 0, scale: 0.985 },
                 {
                     scrollTrigger: {
                         trigger: wrap,
-                        start: 'top 88%',
+                        start: 'top 90%',
                         once: true
                     },
                     y: 0,
                     opacity: 1,
-                    duration: 0.7,
-                    delay: Math.min(idx * 0.06, 0.24),
+                    scale: 1,
+                    duration: 0.6,
+                    delay: (idx % 3) * 0.08,
                     ease: 'power3.out',
                     clearProps: 'transform,opacity'
                 }
             );
         });
     }
-
-    function updateJellyScroll(now) {
-        rafId = null;
-        if (!jellyEnabled) {
-            resetJellyCards();
-            return;
-        }
-
-        const rawFrameMs = now - lastFrameTime;
-        lastFrameTime = now;
-        activeFrameCount++;
-
-        // Runtime low-FPS guard: fall back to static cards only on sustained sub-11 FPS crawl
-        if (!isWakingFrame && activeFrameCount > 1 && rawFrameMs > 90 && rawFrameMs < 350) {
-            slowFrameStreak++;
-            if (slowFrameStreak >= 12) {
-                slowDeviceDisabled = true;
-                syncJellyCapability();
-                return;
-            }
-        } else if (rawFrameMs <= 55) {
-            slowFrameStreak = Math.max(0, slowFrameStreak - 1);
-        }
-
-        const step = isWakingFrame ? 1 : clamp(rawFrameMs / 16.6667, 0.5, 1.8);
-        isWakingFrame = false;
-
-        const currentScrollY = window.scrollY || window.pageYOffset || 0;
-        const instVel = clamp((currentScrollY - lastScrollY) / step, -85, 85);
-        lastScrollY = currentScrollY;
-
-        const prevSmoothVel = smoothVel;
-        const velAlpha = 1 - Math.pow(0.65, step);
-        smoothVel += (instVel - smoothVel) * velAlpha;
-        const accel = clamp(smoothVel - prevSmoothVel, -30, 30);
-        const combinedDrive = smoothVel + accel * 1.9;
-        const driveNorm = Math.tanh(combinedDrive / 20);
-        const stretchNorm = Math.tanh((Math.abs(smoothVel) * 0.8 + Math.abs(accel) * 1.4) / 22);
-
-        const stiffness = 0.16;
-        const damp = Math.pow(0.76, step);
-        const vh = window.innerHeight || 900;
-
-        let visibleOrder = 0;
-        let anyCardActive = false;
-
-        for (let i = 0; i < jellyStates.length; i++) {
-            const st = jellyStates[i];
-            if (!st.card || st.wrap.classList.contains('is-hidden')) {
-                st.active = false;
-                continue;
-            }
-
-            const rect = st.wrap.getBoundingClientRect();
-            const inBuffer = rect.bottom > -220 && rect.top < vh + 220;
-
-            if (!inBuffer && !st.active) {
-                visibleOrder++;
-                continue;
-            }
-
-            let targetSkew = 0;
-            let targetRotateX = 0;
-            let targetShiftY = 0;
-            let targetScaleY = 1;
-
-            if (inBuffer && (Math.abs(smoothVel) > 0.12 || Math.abs(accel) > 0.12)) {
-                const wave = 1 + (visibleOrder % 4) * 0.08;
-                targetSkew = clamp(driveNorm * -2.65 * wave, -3.0, 3.0);
-                targetRotateX = clamp(driveNorm * 1.75 * wave, -2.0, 2.0);
-                targetShiftY = clamp(driveNorm * -10.5 * wave, -12.5, 12.5);
-                targetScaleY = 1 + clamp(stretchNorm * 0.028 * wave, 0, 0.032);
-            }
-            visibleOrder++;
-
-            st.skewVel = (st.skewVel + (targetSkew - st.skew) * stiffness * step) * damp;
-            st.skew += st.skewVel * step;
-
-            st.rotateXVel = (st.rotateXVel + (targetRotateX - st.rotateX) * stiffness * step) * damp;
-            st.rotateX += st.rotateXVel * step;
-
-            st.shiftYVel = (st.shiftYVel + (targetShiftY - st.shiftY) * stiffness * step) * damp;
-            st.shiftY += st.shiftYVel * step;
-
-            st.scaleYVel = (st.scaleYVel + (targetScaleY - st.scaleY) * stiffness * step) * damp;
-            st.scaleY += st.scaleYVel * step;
-
-            const settled =
-                Math.abs(st.skew) < 0.008 &&
-                Math.abs(st.skewVel) < 0.008 &&
-                Math.abs(st.rotateX) < 0.008 &&
-                Math.abs(st.rotateXVel) < 0.008 &&
-                Math.abs(st.shiftY) < 0.04 &&
-                Math.abs(st.shiftYVel) < 0.04 &&
-                Math.abs(st.scaleY - 1) < 0.0004 &&
-                Math.abs(st.scaleYVel) < 0.0004;
-
-            if (settled) {
-                st.skew = 0;
-                st.skewVel = 0;
-                st.rotateX = 0;
-                st.rotateXVel = 0;
-                st.shiftY = 0;
-                st.shiftYVel = 0;
-                st.scaleY = 1;
-                st.scaleYVel = 0;
-                if (st.active) {
-                    st.active = false;
-                    st.card.classList.remove('is-jelly-active');
-                    if (st.card.style.transform) st.card.style.transform = '';
-                }
-            } else {
-                anyCardActive = true;
-                if (!st.active) {
-                    st.active = true;
-                    st.card.classList.add('is-jelly-active');
-                }
-                const scaleX = 1 - (st.scaleY - 1) * 0.42;
-                st.card.style.transform =
-                    `translate3d(0, ${st.shiftY.toFixed(2)}px, 0) ` +
-                    `rotateX(${st.rotateX.toFixed(3)}deg) ` +
-                    `skewY(${st.skew.toFixed(3)}deg) ` +
-                    `scale(${scaleX.toFixed(4)}, ${st.scaleY.toFixed(4)})`;
-            }
-        }
-
-        if (anyCardActive || Math.abs(smoothVel) >= 0.08) {
-            rafId = requestAnimationFrame(updateJellyScroll);
-        } else {
-            smoothVel = 0;
-        }
-    }
-
-    window.addEventListener(
-        'scroll',
-        () => {
-            if (jellyEnabled) {
-                ensureLoopRunning();
-            } else {
-                lastScrollY = window.scrollY || window.pageYOffset || 0;
-            }
-        },
-        { passive: true }
-    );
-
-    window.addEventListener('resize', syncJellyCapability, { passive: true });
-    document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-            resetJellyCards();
-        } else {
-            lastScrollY = window.scrollY || window.pageYOffset || 0;
-        }
-    });
-
-    [reducedMotionQuery, coarsePointerQuery, mobileViewportQuery].forEach((mq) => {
-        if (!mq) return;
-        if (typeof mq.addEventListener === 'function') {
-            mq.addEventListener('change', syncJellyCapability);
-        } else if (typeof mq.addListener === 'function') {
-            mq.addListener(syncJellyCapability);
-        }
-    });
 })();
