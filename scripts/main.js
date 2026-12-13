@@ -6,7 +6,7 @@ if (typeof lucide !== 'undefined') {
 // Custom Cursor
 const cursorDot = document.querySelector('.cursor-dot');
 const cursorOutline = document.querySelector('.cursor-outline');
-const interactiveElements = document.querySelectorAll('a, button, input, textarea, .split-project-card, .filter-pill, .projects-toggle-btn, .experience-card, .contact-photo-tile, .icon-btn, .iso-key, .avatar-stage-wrap, .skill-orb');
+const interactiveElements = document.querySelectorAll('a, button, input, textarea, .split-project-card, .cert-card, .filter-pill, .projects-toggle-btn, .experience-card, .contact-photo-tile, .icon-btn, .iso-key, .avatar-stage-wrap, .skill-orb');
 
 let lastX = 0;
 let lastY = 0;
@@ -871,24 +871,13 @@ isoKeys.forEach(key => {
 })();
 
 // =========================================
-// Projects Showcase: Category Filters + Smooth Transitions
+// Filterable Card Showcases (Projects + Certifications)
 // =========================================
-(function initProjectsShowcase() {
-    const grid = document.getElementById('projects-split-grid');
-    if (!grid) return;
-
-    const wraps = Array.from(grid.querySelectorAll('.project-split-wrap'));
-    const filterButtons = Array.from(document.querySelectorAll('.projects-filters .filter-pill'));
-    const toggleBtn = document.getElementById('projects-toggle-btn');
-    const toggleLabel = document.getElementById('projects-toggle-label');
-
-    let activeFilter = 'all';
-    let isExpanded = false;
-
+(function initFilterableShowcases() {
     const reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     const isReducedMotion = () => Boolean(reducedMotionQuery && reducedMotionQuery.matches);
 
-    function animateVisibleCards(targets, delayStep = 0.055) {
+    function animateVisibleCards(targets, delayStep = 0.05) {
         if (!targets.length || isReducedMotion()) return;
 
         if (typeof gsap !== 'undefined') {
@@ -912,92 +901,142 @@ isoKeys.forEach(key => {
         // Pure CSS fallback transition when GSAP is unavailable
         targets.forEach((el, idx) => {
             el.classList.remove('is-entering');
-            el.style.animationDelay = `${Math.min(idx * 45, 240)}ms`;
+            el.style.animationDelay = `${Math.min(idx * 40, 240)}ms`;
             void el.offsetWidth;
             el.classList.add('is-entering');
         });
     }
 
-    function applyFilterAndLayout(animateCards = true, animateAllMatches = false) {
-        const toAnimate = [];
+    function initShowcase({
+        containerId,
+        wrapSelector,
+        filterSelector,
+        catDatasetKey,
+        filterDatasetKey,
+        extraDatasetKey,
+        toggleBtnId,
+        toggleLabelId,
+        collapsedText,
+        expandedText
+    }) {
+        const grid = document.getElementById(containerId);
+        if (!grid) return;
 
-        wraps.forEach((wrap) => {
-            const cat = wrap.dataset.category;
-            const isExtra = wrap.dataset.extra === 'true';
-            const matchesFilter = activeFilter === 'all' || cat === activeFilter;
-            const shouldShow = matchesFilter && (activeFilter !== 'all' || !isExtra || isExpanded);
+        const wraps = Array.from(grid.querySelectorAll(wrapSelector));
+        const filterButtons = Array.from(document.querySelectorAll(filterSelector));
+        const toggleBtn = document.getElementById(toggleBtnId);
+        const toggleLabel = document.getElementById(toggleLabelId);
 
-            const wasHidden = wrap.classList.contains('is-hidden');
-            wrap.classList.toggle('is-hidden', !shouldShow);
+        let activeFilter = 'all';
+        let isExpanded = false;
 
-            if (shouldShow && animateCards && (animateAllMatches || wasHidden)) {
-                toAnimate.push(wrap);
+        function applyFilterAndLayout(animateCards = true, animateAllMatches = false) {
+            const toAnimate = [];
+
+            wraps.forEach((wrap) => {
+                const cat = wrap.dataset[catDatasetKey];
+                const isExtra = wrap.dataset[extraDatasetKey] === 'true';
+                const matchesFilter = activeFilter === 'all' || cat === activeFilter;
+                const shouldShow = matchesFilter && (activeFilter !== 'all' || !isExtra || isExpanded);
+
+                const wasHidden = wrap.classList.contains('is-hidden');
+                wrap.classList.toggle('is-hidden', !shouldShow);
+
+                if (shouldShow && animateCards && (animateAllMatches || wasHidden)) {
+                    toAnimate.push(wrap);
+                }
+            });
+
+            if (toggleBtn) {
+                toggleBtn.style.display = activeFilter === 'all' ? 'inline-flex' : 'none';
+                toggleBtn.classList.toggle('is-expanded', isExpanded);
+                toggleBtn.setAttribute('aria-expanded', String(isExpanded));
+                if (toggleLabel) {
+                    toggleLabel.textContent = isExpanded ? expandedText : collapsedText;
+                }
             }
+
+            if (toAnimate.length) {
+                animateVisibleCards(toAnimate);
+            }
+
+            if (typeof ScrollTrigger !== 'undefined') {
+                ScrollTrigger.refresh();
+            }
+        }
+
+        filterButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const next = btn.dataset[filterDatasetKey] || 'all';
+                if (next === activeFilter) return;
+                activeFilter = next;
+                filterButtons.forEach((b) => {
+                    const isActive = b === btn;
+                    b.classList.toggle('active', isActive);
+                    b.setAttribute('aria-selected', String(isActive));
+                });
+                applyFilterAndLayout(true, true);
+            });
         });
 
         if (toggleBtn) {
-            toggleBtn.style.display = activeFilter === 'all' ? 'inline-flex' : 'none';
-            toggleBtn.classList.toggle('is-expanded', isExpanded);
-            toggleBtn.setAttribute('aria-expanded', String(isExpanded));
-            if (toggleLabel) {
-                toggleLabel.textContent = isExpanded ? 'Show Fewer Projects' : 'Show All 11 Projects (5 more)';
-            }
+            toggleBtn.addEventListener('click', () => {
+                isExpanded = !isExpanded;
+                applyFilterAndLayout(true, false);
+            });
         }
 
-        if (toAnimate.length) {
-            animateVisibleCards(toAnimate);
-        }
+        // Initial layout setup
+        applyFilterAndLayout(false);
 
-        if (typeof ScrollTrigger !== 'undefined') {
-            ScrollTrigger.refresh();
+        // Smooth scroll entrance on initially visible cards
+        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && !isReducedMotion()) {
+            wraps.filter((w) => !w.classList.contains('is-hidden')).forEach((wrap, idx) => {
+                gsap.fromTo(
+                    wrap,
+                    { y: 32, opacity: 0, scale: 0.985 },
+                    {
+                        scrollTrigger: {
+                            trigger: wrap,
+                            start: 'top 90%',
+                            once: true
+                        },
+                        y: 0,
+                        opacity: 1,
+                        scale: 1,
+                        duration: 0.6,
+                        delay: (idx % 3) * 0.08,
+                        ease: 'power3.out',
+                        clearProps: 'transform,opacity'
+                    }
+                );
+            });
         }
     }
 
-    filterButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const next = btn.dataset.filter || 'all';
-            if (next === activeFilter) return;
-            activeFilter = next;
-            filterButtons.forEach((b) => {
-                const isActive = b === btn;
-                b.classList.toggle('active', isActive);
-                b.setAttribute('aria-selected', String(isActive));
-            });
-            applyFilterAndLayout(true, true);
-        });
+    initShowcase({
+        containerId: 'projects-split-grid',
+        wrapSelector: '.project-split-wrap',
+        filterSelector: '.projects-filters .filter-pill',
+        catDatasetKey: 'category',
+        filterDatasetKey: 'filter',
+        extraDatasetKey: 'extra',
+        toggleBtnId: 'projects-toggle-btn',
+        toggleLabelId: 'projects-toggle-label',
+        collapsedText: 'Show All 11 Projects (5 more)',
+        expandedText: 'Show Fewer Projects'
     });
 
-    if (toggleBtn) {
-        toggleBtn.addEventListener('click', () => {
-            isExpanded = !isExpanded;
-            applyFilterAndLayout(true, false);
-        });
-    }
-
-    // Initial layout setup
-    applyFilterAndLayout(false);
-
-    // Smooth scroll entrance on initially visible cards
-    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && !isReducedMotion()) {
-        wraps.filter((w) => !w.classList.contains('is-hidden')).forEach((wrap, idx) => {
-            gsap.fromTo(
-                wrap,
-                { y: 32, opacity: 0, scale: 0.985 },
-                {
-                    scrollTrigger: {
-                        trigger: wrap,
-                        start: 'top 90%',
-                        once: true
-                    },
-                    y: 0,
-                    opacity: 1,
-                    scale: 1,
-                    duration: 0.6,
-                    delay: (idx % 3) * 0.08,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity'
-                }
-            );
-        });
-    }
+    initShowcase({
+        containerId: 'cert-grid',
+        wrapSelector: '.cert-card-wrap',
+        filterSelector: '.cert-filters .cert-filter-pill',
+        catDatasetKey: 'certCat',
+        filterDatasetKey: 'certFilter',
+        extraDatasetKey: 'certExtra',
+        toggleBtnId: 'cert-toggle-btn',
+        toggleLabelId: 'cert-toggle-label',
+        collapsedText: 'Show All 30 Certifications (24 more)',
+        expandedText: 'Show Featured Certifications'
+    });
 })();

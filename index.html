@@ -15,7 +15,7 @@
     <!-- Preload 3D Avatar Opening Frame -->
     <link rel="preload" as="image" href="assets/avatar/avatar_sheet_0.webp">
     <!-- Custom Styles -->
-    <link rel="stylesheet" href="styles/main.css?v=7.9">
+    <link rel="stylesheet" href="styles/main.css?v=8.0">
 </head>
 <body>
     <!-- Realistic Morning Background (Light Mode) -->
@@ -54,6 +54,7 @@
         <nav class="nav-links">
             <a href="#experience">Experience</a>
             <a href="#projects">Projects</a>
+            <a href="#certifications">Certifications</a>
             <a href="#skills">Skills</a>
             <a href="#contact">Contact</a>
             <div class="social-links" style="display: flex; gap: 1rem; align-items: center; border-left: 1px solid var(--glass-border); padding-left: 1rem; margin-left: 0.5rem;">
@@ -759,6 +760,712 @@
             </div>
         </section>
 
+        <!-- Certifications Section -->
+        <section id="certifications" class="section certifications-section">
+            <div class="cert-header">
+                <p class="cert-eyebrow reveal-text">Verified Credentials</p>
+                <h2 class="section-title reveal-text">Licenses &amp; Certifications</h2>
+                <p class="cert-subtitle reveal-text">30 verified programs across IITs, Microsoft, IBM, nasscom, and AI engineering.</p>
+            </div>
+
+            <!-- Executive Credential Summary Strip -->
+            <div class="cert-stats-bar glass-effect reveal-card">
+                <div class="cert-stat-item">
+                    <span class="cert-stat-value">30</span>
+                    <span class="cert-stat-label">Verified Total</span>
+                </div>
+                <span class="cert-stat-divider" aria-hidden="true"></span>
+                <div class="cert-stat-item">
+                    <span class="cert-stat-value">IIT Madras &amp; KGP</span>
+                    <span class="cert-stat-label">NPTEL Honours</span>
+                </div>
+                <span class="cert-stat-divider" aria-hidden="true"></span>
+                <div class="cert-stat-item">
+                    <span class="cert-stat-value">Microsoft &amp; IBM</span>
+                    <span class="cert-stat-label">Cloud &amp; Dev</span>
+                </div>
+                <span class="cert-stat-divider" aria-hidden="true"></span>
+                <div class="cert-stat-item">
+                    <span class="cert-stat-value">nasscom &amp; AI</span>
+                    <span class="cert-stat-label">GenAI, RAG &amp; Data</span>
+                </div>
+            </div>
+
+            <!-- Category Filters -->
+            <div class="cert-filters reveal-text" role="tablist" aria-label="Filter certifications by domain">
+                <button type="button" class="filter-pill cert-filter-pill active" data-cert-filter="all" role="tab" aria-selected="true">All (30)</button>
+                <button type="button" class="filter-pill cert-filter-pill" data-cert-filter="ai" role="tab" aria-selected="false">AI &amp; Data (11)</button>
+                <button type="button" class="filter-pill cert-filter-pill" data-cert-filter="cloud" role="tab" aria-selected="false">IIT / NPTEL &amp; Cloud (7)</button>
+                <button type="button" class="filter-pill cert-filter-pill" data-cert-filter="web" role="tab" aria-selected="false">Software &amp; Web (6)</button>
+                <button type="button" class="filter-pill cert-filter-pill" data-cert-filter="career" role="tab" aria-selected="false">Career Tracks (6)</button>
+            </div>
+
+            <!-- 30 Certifications Bento Plaque Grid (6 Spotlight featured initially, expandable to 30) -->
+            <div class="cert-grid" id="cert-grid">
+                <!-- 1. Cloud Computing - IIT Kharagpur -->
+                <div class="cert-card-wrap" data-cert-cat="cloud" data-accent="gold">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>IIT</span></div>
+                                <span class="cert-issuer-name">IIT Kharagpur · NPTEL</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>May 2026</span></span>
+                        </div>
+                        <h3 class="cert-card-title">Cloud Computing</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Cloud Computing</span>
+                            <span class="cert-skill-pill">System Deployment</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Verified Credential</span>
+                            <a href="https://lnkd.in/gWm-nKSk" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 2. Career Essentials - Microsoft -->
+                <div class="cert-card-wrap" data-cert-cat="web" data-accent="cyan">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>MS</span></div>
+                                <span class="cert-issuer-name">Microsoft &amp; LinkedIn</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Apr 2026</span></span>
+                        </div>
+                        <h3 class="cert-card-title">Career Essentials in Software Development</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Software Testing</span>
+                            <span class="cert-skill-pill">System Testing</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Verified Credential</span>
+                            <a href="https://lnkd.in/gpxpjiH5" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 3. Introduction to IBM Storage and Cloud -->
+                <div class="cert-card-wrap" data-cert-cat="cloud" data-accent="blue">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>IBM</span></div>
+                                <span class="cert-issuer-name">IBM SkillsBuild</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Sep 2026</span></span>
+                        </div>
+                        <h3 class="cert-card-title">Introduction to IBM Storage and Cloud</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Cloud Computing</span>
+                            <span class="cert-skill-pill">Cloud Infrastructure</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Verified Credential</span>
+                            <a href="https://learn.ibm.com/mod/certificate/view.php?id=71128&amp;action=get" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 4. AI - Data Engineering Analyst - nasscom -->
+                <div class="cert-card-wrap" data-cert-cat="ai" data-accent="violet">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>NS</span></div>
+                                <span class="cert-issuer-name">nasscom · FutureSkills</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Aug 2026</span></span>
+                        </div>
+                        <h3 class="cert-card-title">AI - Data Engineering Analyst</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Data Cleaning</span>
+                            <span class="cert-skill-pill">Big Data Analytics</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Verified Credential</span>
+                            <a href="https://api-fe.skillindiadigital.gov.in/api/registry-course/getCertificatePresignedUrl/2026072407434856-30abc684-c033-40a9-836b-caa3d4b7be33" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 5. Workshop on Gen AI, Agentic AI, & RAG -->
+                <div class="cert-card-wrap" data-cert-cat="ai" data-accent="purple">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>VMM</span></div>
+                                <span class="cert-issuer-name">VMM Education</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Oct 2026</span></span>
+                        </div>
+                        <h3 class="cert-card-title">Workshop on Gen AI, Agentic AI, &amp; RAG</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Artificial Intelligence</span>
+                            <span class="cert-skill-pill">RAG</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Verified Credential</span>
+                            <a href="https://www.instagram.com/p/DerZVSLH0qt/?knvt=MmZ0dHdoN3R4em8=" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 6. The Joy of Computing using Python - IIT Madras -->
+                <div class="cert-card-wrap" data-cert-cat="cloud" data-accent="emerald">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>IITM</span></div>
+                                <span class="cert-issuer-name">IIT Madras · NPTEL</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>May 2025</span></span>
+                        </div>
+                        <h3 class="cert-card-title">The Joy of Computing using Python</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Pandas</span>
+                            <span class="cert-skill-pill">Flask</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Verified Credential</span>
+                            <a href="https://www.imprzd.com/bi/NPTEL279612.html?channel=3" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 7. AI Tools Workshop - Be10x -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="ai" data-accent="cyan" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>B10x</span></div>
+                                <span class="cert-issuer-name">Be10x</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Dec 2026</span></span>
+                        </div>
+                        <h3 class="cert-card-title">AI Tools Workshop</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">AI for Design</span>
+                            <span class="cert-skill-pill">Anthropic Claude</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Verified Credential</span>
+                            <a href="https://certx.in/certificate/0270772f-3809-4400-b29b-1e1c61cd09972004838" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 8. Introduction to Internet of Things - IIT Kharagpur -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="cloud" data-accent="gold" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>IIT</span></div>
+                                <span class="cert-issuer-name">IIT Kharagpur · NPTEL</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Oct 2026</span></span>
+                        </div>
+                        <h3 class="cert-card-title">Introduction to Internet of Things</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Rapid Prototyping</span>
+                            <span class="cert-skill-pill">Prototyping</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">ID: NOC-0P33-BBJM-H875H</span>
+                            <a href="https://beta.nptel.ac.in/verify/NOC-0P33-BBJM-H875H" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 9. Cloud Infrastructure Analyst - nasscom -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="cloud" data-accent="blue" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>NS</span></div>
+                                <span class="cert-issuer-name">nasscom · FutureSkills</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Aug 2026</span></span>
+                        </div>
+                        <h3 class="cert-card-title">Cloud Infrastructure Analyst</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Cloud Computing</span>
+                            <span class="cert-skill-pill">Cloud Infrastructure</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Verified Credential</span>
+                            <a href="https://api-fe.skillindiadigital.gov.in/api/registry-course/getCertificatePresignedUrl/2026072407434856-3bb23717-8a70-407d-8344-f648970d33bd" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 10. AWS with AI - Unstop -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="cloud" data-accent="orange" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>UN</span></div>
+                                <span class="cert-issuer-name">Unstop</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Jun 2026</span></span>
+                        </div>
+                        <h3 class="cert-card-title">AWS with AI</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">AWS IAM</span>
+                            <span class="cert-skill-pill">Amazon Web Services</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Verified Credential</span>
+                            <a href="https://d8it4huxumps7.cloudfront.net/lambda-pdfs/certificate-images/86ec7f49-55c2-4d63-bade-e41fd57f9e07.jpg" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 11. Flexbox with AI - Unstop -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="web" data-accent="rose" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>UN</span></div>
+                                <span class="cert-issuer-name">Unstop</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Jun 2026</span></span>
+                        </div>
+                        <h3 class="cert-card-title">Flexbox with AI</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">CSS Flexbox</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Verified Credential</span>
+                            <a href="https://unstop.com/api/course/certificate/fdc0c50f-720f-4959-83cb-aaaeba50546c/view" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 12. JavaScript ES6 with AI - Unstop -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="web" data-accent="gold" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>UN</span></div>
+                                <span class="cert-issuer-name">Unstop</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Jun 2026</span></span>
+                        </div>
+                        <h3 class="cert-card-title">JavaScript ES6 with AI</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">JavaScript</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Verified Credential</span>
+                            <a href="https://d8it4huxumps7.cloudfront.net/lambda-pdfs/certificate-images/f4a08acb-10a1-4e27-bd85-859038c23000.jpg" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 13. AI Tools Workshop 7th June - Z4 - Be10x -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="ai" data-accent="teal" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>B10x</span></div>
+                                <span class="cert-issuer-name">Be10x</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Jun 2026</span></span>
+                        </div>
+                        <h3 class="cert-card-title">AI Tools Workshop 7th June - Z4</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Prompt Engineering</span>
+                            <span class="cert-skill-pill">Agentic AI</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Verified Credential</span>
+                            <a href="https://app.aicareeraccelerator.in/certificate/_qJVb8WHhCng0lZ" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 14. Tableau Certified Data Analyst Cert Prep -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="ai" data-accent="blue" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>in</span></div>
+                                <span class="cert-issuer-name">LinkedIn Learning</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Apr 2026</span></span>
+                        </div>
+                        <h3 class="cert-card-title">Tableau Certified Data Analyst Cert Prep</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Tableau</span>
+                            <span class="cert-skill-pill">Data Analysis</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Verified Credential</span>
+                            <a href="https://www.linkedin.com/learning/certificates/9708bde96619030fd5ce4950e417cad6db13f1858c29d4c8c41ed97fbf4e146d/" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 15. MLOps Essentials: Model Deployment and Monitoring -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="ai" data-accent="violet" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>in</span></div>
+                                <span class="cert-issuer-name">LinkedIn Learning</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Mar 2026</span></span>
+                        </div>
+                        <h3 class="cert-card-title">MLOps Essentials: Model Deployment and Monitoring</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Machine Learning</span>
+                            <span class="cert-skill-pill">Model Training</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Verified Credential</span>
+                            <a href="https://www.linkedin.com/learning/certificates/55f3c490d059eda900cb46fbd5aa0074634cc42301bfc1c6056a5b683b6592be/" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 16. Generative AI Mastermind - Outskill -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="ai" data-accent="fuchsia" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>OS</span></div>
+                                <span class="cert-issuer-name">Outskill</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Nov 2025</span></span>
+                        </div>
+                        <h3 class="cert-card-title">Generative AI Mastermind</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Artificial Intelligence</span>
+                            <span class="cert-skill-pill">Prompt Engineering</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Verified Credential</span>
+                            <a href="https://www.outskill.com/certificate" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 17. Graphic Design Essentials - Canva -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="web" data-accent="teal" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>CNV</span></div>
+                                <span class="cert-issuer-name">Canva Design School</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Oct 2025</span></span>
+                        </div>
+                        <h3 class="cert-card-title">Graphic Design Essentials</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Canva</span>
+                            <span class="cert-skill-pill">Graphic Design</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Credential ID: ea4633</span>
+                            <a href="https://www.canva.com/design-school/certification-award/ea463361-8d2a-4348-95f4-ac461bd4ab69" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 18. Certificate of Training in Java Technology -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="web" data-accent="emerald" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>JV</span></div>
+                                <span class="cert-issuer-name">Solitaire Infosystems Pvt Ltd</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Jul 2025</span></span>
+                        </div>
+                        <h3 class="cert-card-title">Certificate of Training in Java Technology</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Spring Framework</span>
+                            <span class="cert-skill-pill">Software Testing</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Verified Credential</span>
+                            <a href="https://www.slinfy.com" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 19. Machine Learning Fundamentals - VMM Education -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="ai" data-accent="purple" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>VMM</span></div>
+                                <span class="cert-issuer-name">VMM Education</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Jul 2025</span></span>
+                        </div>
+                        <h3 class="cert-card-title">Machine Learning Fundamentals</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Jupyter</span>
+                            <span class="cert-skill-pill">Flask</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Verified Credential</span>
+                            <a href="https://www.instagram.com/p/DMu5BTqyvan/?igsh=enBpajc4dmRoNm93" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 20. Advanced Python Projects: Build AI Applications -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="ai" data-accent="cyan" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>in</span></div>
+                                <span class="cert-issuer-name">LinkedIn Learning</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>May 2025</span></span>
+                        </div>
+                        <h3 class="cert-card-title">Advanced Python Projects: Build AI Applications</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Model Training</span>
+                            <span class="cert-skill-pill">Data Visualization</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Verified Credential</span>
+                            <a href="https://lnkd.in/dQcUqR58" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 21. Chatbot Development -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="ai" data-accent="violet" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>in</span></div>
+                                <span class="cert-issuer-name">LinkedIn Learning</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>May 2025</span></span>
+                        </div>
+                        <h3 class="cert-card-title">Chatbot Development</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Conversational AI</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Verified Credential</span>
+                            <a href="https://lnkd.in/dE7gvdib" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 22. Building Responsive Websites with Canva -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="web" data-accent="fuchsia" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>in</span></div>
+                                <span class="cert-issuer-name">LinkedIn Learning</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Apr 2025</span></span>
+                        </div>
+                        <h3 class="cert-card-title">Building Responsive Websites with Canva</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Canva</span>
+                            <span class="cert-skill-pill">AI for Design</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Verified Credential</span>
+                            <a href="https://lnkd.in/ebe_7bQB" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 23. Computer Architecture - IIT Madras -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="cloud" data-accent="gold" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>IITM</span></div>
+                                <span class="cert-issuer-name">IIT Madras · NPTEL</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Nov 2024</span></span>
+                        </div>
+                        <h3 class="cert-card-title">Computer Architecture</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Hardware Architecture</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">NPTEL Certificate</span>
+                            <a href="https://archive.nptel.ac.in/content/noc/NOC24/SEM2/Ecertificates/106/noc24-cs83/Course/NPTEL24CS83S36360022504120756.pdf" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 24. Artificial Intelligence and Machine Learning - Pregrad -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="ai" data-accent="emerald" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>PG</span></div>
+                                <span class="cert-issuer-name">Pregrad</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Oct 2024</span></span>
+                        </div>
+                        <h3 class="cert-card-title">Artificial Intelligence and Machine Learning</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Jupyter</span>
+                            <span class="cert-skill-pill">Data Cleaning</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">ID: yo8YzvTyM5</span>
+                            <a href="https://cert.diceid.com/cid/yo8YzvTyM5" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 25. Create Your Startup - Panjab University -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="career" data-accent="gold" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>PU</span></div>
+                                <span class="cert-issuer-name">Panjab University, Chandigarh</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Dec 2025</span></span>
+                        </div>
+                        <h3 class="cert-card-title">Create Your Startup</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Entrepreneurship</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Verified on LinkedIn</span>
+                            <a href="https://www.linkedin.com/in/arpitmahajan10/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-verify-link">LinkedIn Record <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 26. Career Skills in Software Development - CompTIA -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="career" data-accent="crimson" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>CT</span></div>
+                                <span class="cert-issuer-name">CompTIA</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Apr 2026</span></span>
+                        </div>
+                        <h3 class="cert-card-title">Introduction to Career Skills in Software Development</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Career Management</span>
+                            <span class="cert-skill-pill">Tech Career Skills</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Accredited Track</span>
+                            <a href="https://www.linkedin.com/learning/certificates/70d7ece82d3099ffd1e6cac47f2ac3cbec084f1e6aa9db1671c0dc378180308b/?trk=share_certificate" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 27. Career Skills in Software Development - PMI -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="career" data-accent="orange" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>PMI</span></div>
+                                <span class="cert-issuer-name">Project Management Institute</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Apr 2026</span></span>
+                        </div>
+                        <h3 class="cert-card-title">Introduction to Career Skills in Software Development</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Project Management</span>
+                            <span class="cert-skill-pill">Career Management</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Accredited Track</span>
+                            <a href="https://www.linkedin.com/learning/certificates/dcdf9bbec8f4443b1263b661e19e90ffd0e9e0b58a7008eb0fc772a4d0eee306/?trk=share_certificate" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 28. Career Skills in Software Development - SHRM -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="career" data-accent="blue" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>SHRM</span></div>
+                                <span class="cert-issuer-name">SHRM</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Apr 2026</span></span>
+                        </div>
+                        <h3 class="cert-card-title">Introduction to Career Skills in Software Development</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Career Management</span>
+                            <span class="cert-skill-pill">Tech Career Skills</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Accredited Track</span>
+                            <a href="https://www.linkedin.com/learning/certificates/5ea03a460e321dd1aece1104ceed52b99d58efa69e6887d8048877e70f4435f9/?trk=share_certificate" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 29. Career Skills in Software Development - NASBA -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="career" data-accent="teal" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>NSB</span></div>
+                                <span class="cert-issuer-name">NASBA</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Apr 2026</span></span>
+                        </div>
+                        <h3 class="cert-card-title">Introduction to Career Skills in Software Development</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Career Management</span>
+                            <span class="cert-skill-pill">Tech Career Skills</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Accredited Track</span>
+                            <a href="https://www.linkedin.com/learning/certificates/4bcaf3149a05eb0cabc5b1d66edd435afff4dc3fa536257581c62e7dd9231f85/?trk=share_certificate" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 30. Career Skills in Software Development - HRCI -->
+                <div class="cert-card-wrap is-hidden" data-cert-cat="career" data-accent="purple" data-cert-extra="true">
+                    <article class="cert-card glass-effect">
+                        <div class="cert-card-top">
+                            <div class="cert-issuer-cluster">
+                                <div class="cert-issuer-badge" aria-hidden="true"><span>HRCI</span></div>
+                                <span class="cert-issuer-name">HRCI Organizational Certification</span>
+                            </div>
+                            <span class="cert-date-pill"><span class="cert-verified-dot" aria-hidden="true"></span><span>Apr 2026</span></span>
+                        </div>
+                        <h3 class="cert-card-title">Introduction to Career Skills in Software Development</h3>
+                        <div class="cert-card-skills">
+                            <span class="cert-skill-pill">Career Management</span>
+                            <span class="cert-skill-pill">Tech Career Skills</span>
+                        </div>
+                        <div class="cert-card-foot">
+                            <span class="cert-cred-meta">Accredited Track</span>
+                            <a href="https://www.linkedin.com/learning/certificates/bb0a9cd09044f4288f6d54b10db9f17fc954212827d05a58851393f64bb402c1/?trk=share_certificate" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Show Credential <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="cert-actions">
+                <button type="button" id="cert-toggle-btn" class="projects-toggle-btn glass-effect" aria-expanded="false">
+                    <span id="cert-toggle-label">Show All 30 Certifications (24 more)</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+            </div>
+        </section>
+
         <!-- Contact Section -->
         <section id="contact" class="section contact-section">
             <h2 class="section-title reveal-text">Let's Work Together</h2>
@@ -805,6 +1512,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <!-- Custom Scripts -->
-    <script src="scripts/main.js?v=7.9"></script>
+    <script src="scripts/main.js?v=8.0"></script>
 </body>
 </html>
