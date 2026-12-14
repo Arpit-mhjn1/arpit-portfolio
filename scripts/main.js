@@ -6,7 +6,7 @@ if (typeof lucide !== 'undefined') {
 // Custom Cursor
 const cursorDot = document.querySelector('.cursor-dot');
 const cursorOutline = document.querySelector('.cursor-outline');
-const interactiveElements = document.querySelectorAll('a, button, input, textarea, .split-project-card, .cert-card, .filter-pill, .projects-toggle-btn, .experience-card, .contact-photo-tile, .icon-btn, .iso-key, .avatar-stage-wrap, .skill-orb');
+const interactiveElements = document.querySelectorAll('a, button, input, textarea, .split-project-card, .cert-card, .ach-card, .filter-pill, .projects-toggle-btn, .experience-card, .contact-photo-tile, .icon-btn, .iso-key, .avatar-stage-wrap, .skill-orb');
 
 let lastX = 0;
 let lastY = 0;
@@ -1038,5 +1038,98 @@ isoKeys.forEach(key => {
         toggleLabelId: 'cert-toggle-label',
         collapsedText: 'Show All 30 Certifications (24 more)',
         expandedText: 'Show Featured Certifications'
+    });
+
+    initShowcase({
+        containerId: 'ach-grid',
+        wrapSelector: '.ach-card-wrap',
+        filterSelector: '.ach-filters .ach-filter-pill',
+        catDatasetKey: 'achCat',
+        filterDatasetKey: 'achFilter',
+        extraDatasetKey: 'achExtra',
+        toggleBtnId: 'ach-toggle-btn',
+        toggleLabelId: 'ach-toggle-label',
+        collapsedText: 'Show All 13 Achievements (7 more)',
+        expandedText: 'Show Featured Achievements'
+    });
+})();
+
+// =========================================
+// Achievement Photo Lightbox Modal
+// =========================================
+(function initAchievementLightbox() {
+    const lightbox = document.getElementById('ach-lightbox');
+    const grid = document.getElementById('ach-grid');
+    if (!lightbox || !grid) return;
+
+    const imgEl = document.getElementById('ach-lb-img');
+    const badgeEl = document.getElementById('ach-lb-badge');
+    const titleEl = document.getElementById('ach-lb-title');
+    const orgEl = document.getElementById('ach-lb-org');
+    const closeBtn = document.getElementById('ach-lb-close');
+    const prevBtn = document.getElementById('ach-lb-prev');
+    const nextBtn = document.getElementById('ach-lb-next');
+
+    let visibleButtons = [];
+    let currentIndex = 0;
+    let lastTrigger = null;
+
+    function renderSlide(idx) {
+        if (!visibleButtons.length) return;
+        currentIndex = (idx + visibleButtons.length) % visibleButtons.length;
+        const btn = visibleButtons[currentIndex];
+        const card = btn.closest('.ach-card');
+        const sourceImg = btn.querySelector('img');
+        const rank = btn.querySelector('.ach-rank-pill');
+        const title = card ? card.querySelector('.ach-card-title') : null;
+        const org = card ? card.querySelector('.ach-card-org') : null;
+
+        if (imgEl && sourceImg) {
+            imgEl.src = sourceImg.currentSrc || sourceImg.src;
+            imgEl.alt = sourceImg.alt || '';
+        }
+        if (badgeEl) badgeEl.textContent = rank ? rank.textContent : '';
+        if (titleEl) titleEl.textContent = title ? title.textContent : '';
+        if (orgEl) orgEl.textContent = org ? org.textContent : '';
+    }
+
+    function openLightbox(triggerBtn) {
+        visibleButtons = Array.from(grid.querySelectorAll('.ach-card-wrap:not(.is-hidden) [data-ach-open]'));
+        const idx = visibleButtons.indexOf(triggerBtn);
+        if (idx === -1) return;
+        lastTrigger = triggerBtn;
+        renderSlide(idx);
+        lightbox.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (closeBtn) closeBtn.focus();
+    }
+
+    function closeLightbox() {
+        if (lightbox.hidden) return;
+        lightbox.hidden = true;
+        document.body.style.overflow = '';
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+            lastTrigger.focus();
+        }
+    }
+
+    grid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-ach-open]');
+        if (btn) openLightbox(btn);
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+    if (prevBtn) prevBtn.addEventListener('click', () => renderSlide(currentIndex - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => renderSlide(currentIndex + 1));
+
+    lightbox.querySelectorAll('[data-ach-close]').forEach((el) => {
+        el.addEventListener('click', closeLightbox);
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (lightbox.hidden) return;
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft') renderSlide(currentIndex - 1);
+        else if (e.key === 'ArrowRight') renderSlide(currentIndex + 1);
     });
 })();
