@@ -630,7 +630,8 @@ isoKeys.forEach(key => {
     const navbarEl = document.querySelector('.navbar');
     function syncNavbarHeight() {
         if (navbarEl) {
-            document.documentElement.style.setProperty('--nav-h', `${navbarEl.offsetHeight}px`);
+            const topGap = navbarEl.offsetTop || 0;
+            document.documentElement.style.setProperty('--nav-h', `${navbarEl.offsetHeight + topGap}px`);
         }
     }
     syncNavbarHeight();
@@ -1132,4 +1133,52 @@ isoKeys.forEach(key => {
         else if (e.key === 'ArrowLeft') renderSlide(currentIndex - 1);
         else if (e.key === 'ArrowRight') renderSlide(currentIndex + 1);
     });
+})();
+
+// =========================================
+// Mobile Compact Navbar Drawer Toggle
+// =========================================
+(function initMobileNavMenu() {
+    const navbar = document.getElementById('navbar');
+    const toggleBtn = document.getElementById('mobile-menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    if (!navbar || !toggleBtn || !navLinks) return;
+
+    const openIcon = toggleBtn.querySelector('.menu-icon-open');
+    const closeIcon = toggleBtn.querySelector('.menu-icon-close');
+
+    function setMenuOpen(open) {
+        navbar.classList.toggle('is-menu-open', open);
+        toggleBtn.setAttribute('aria-expanded', String(open));
+        if (openIcon) openIcon.classList.toggle('hidden', open);
+        if (closeIcon) closeIcon.classList.toggle('hidden', !open);
+    }
+
+    toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMenuOpen(!navbar.classList.contains('is-menu-open'));
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('click', (e) => {
+        if (navbar.classList.contains('is-menu-open') && !navbar.contains(e.target)) {
+            setMenuOpen(false);
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navbar.classList.contains('is-menu-open')) {
+            setMenuOpen(false);
+            toggleBtn.focus();
+        }
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 900 && navbar.classList.contains('is-menu-open')) {
+            setMenuOpen(false);
+        }
+    }, { passive: true });
 })();

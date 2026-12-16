@@ -180,17 +180,74 @@ h1, h2, h3 {
     font-weight: 600;
     font-size: 1.75rem;
     letter-spacing: -0.015em;
+    white-space: nowrap;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 1.75rem;
 }
 
-@media (max-width: 1080px) {
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 0.9rem;
+    align-items: center;
+    border-left: 1px solid var(--glass-border);
+    padding-left: 1rem;
+}
+
+.social-links a {
+    color: var(--text-color);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--primary);
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.mobile-menu-toggle {
+    display: none;
+}
+
+@media (max-width: 1120px) {
+    .nav-brand {
+        font-size: 1.5rem;
+    }
+    .nav-right {
+        gap: 1rem;
+    }
     .nav-links {
         gap: 1.15rem;
+    }
+    .nav-links a {
+        font-size: 0.85rem;
     }
 }
 
@@ -204,17 +261,6 @@ h1, h2, h3 {
 
 .nav-links a:hover {
     color: var(--primary);
-}
-
-.icon-btn {
-    background: transparent;
-    border: none;
-    color: var(--text-color);
-    padding: 0.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
 }
 
 .hidden {
@@ -2209,35 +2255,108 @@ html:not(.dark) .isometric-keyboard {
     }
 }
 
-/* Tablets and smaller screens */
-@media (max-width: 768px) {
-    /* Navbar */
+/* Mobile & Compact Navigation Bar (narrow floating capsule + toggle drawer) */
+@media (max-width: 900px) {
     .navbar {
-        flex-direction: column;
-        height: auto;
-        padding: 1rem;
-        gap: 1rem;
-    }
-    .nav-links {
-        gap: 1rem;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-    .social-links {
-        border-left: none !important;
-        padding-left: 0 !important;
-        margin-left: 0 !important;
+        top: 10px;
+        left: 0;
+        right: 0;
+        width: calc(100% - 44px);
+        max-width: 410px;
+        height: 52px;
+        margin: 0 auto;
+        padding: 0 0.7rem 0 1.05rem;
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
     }
 
+    html:not(.dark) .navbar {
+        background: rgba(15, 23, 42, 0.82);
+        border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .nav-brand {
+        font-size: 1.24rem;
+    }
+
+    .nav-right {
+        gap: 0.25rem;
+    }
+
+    .nav-actions {
+        gap: 0.25rem;
+    }
+
+    .social-links {
+        border-left: none;
+        padding-left: 0;
+        gap: 0.65rem;
+        margin-right: 0.15rem;
+    }
+
+    .icon-btn {
+        padding: 0.38rem;
+    }
+
+    .mobile-menu-toggle {
+        display: inline-flex;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        padding: 0.75rem;
+        border-radius: 18px;
+        background: rgba(10, 15, 28, 0.99);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 22px 50px rgba(0, 0, 0, 0.78);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem;
+    }
+
+    .navbar.is-menu-open .nav-links {
+        display: grid;
+    }
+
+    .nav-links a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.55rem 0.65rem;
+        border-radius: 10px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: #e2e8f0;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:active {
+        background: rgba(34, 211, 238, 0.14);
+        border-color: rgba(34, 211, 238, 0.42);
+        color: #ffffff;
+    }
+}
+
+/* Tablets and smaller screens */
+@media (max-width: 768px) {
     /* Sections & Typography */
     .section {
         padding: 80px 5%;
     }
     .hero-section {
-        padding-top: 155px;
+        padding-top: 104px;
     }
     .experience-section {
-        padding-top: 135px;
+        padding-top: 96px;
     }
     .experience-header {
         margin-bottom: 2.25rem;
@@ -2277,7 +2396,7 @@ html:not(.dark) .isometric-keyboard {
     .projects-section,
     .certifications-section,
     .achievements-section {
-        padding-top: 135px;
+        padding-top: 96px;
     }
     .cert-card {
         padding: 1.05rem;
@@ -2292,7 +2411,7 @@ html:not(.dark) .isometric-keyboard {
         font-size: 0.82rem;
     }
     .contact-section {
-        padding-top: 135px;
+        padding-top: 96px;
     }
     .subtitle {
         font-size: 0.7rem;
@@ -2314,8 +2433,23 @@ html:not(.dark) .isometric-keyboard {
 
 /* Mobile Phones */
 @media (max-width: 480px) {
+    .navbar {
+        width: calc(100% - 44px);
+        max-width: 350px;
+        height: 48px;
+        padding: 0 0.55rem 0 0.9rem;
+    }
+
+    .nav-brand {
+        font-size: 1.12rem;
+    }
+
+    .social-links {
+        gap: 0.45rem;
+    }
+
     .nav-links a {
-        font-size: 0.85rem;
+        font-size: 0.8rem;
     }
     
     /* Further scale down the 3D keyboard for small phones */
