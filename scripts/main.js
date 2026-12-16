@@ -1079,6 +1079,10 @@ isoKeys.forEach(key => {
     if (!allSlides.length) return;
 
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const hoverCapableQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const AUTO_SPEED = 0.28;
+    const AUTO_COOLDOWN_MS = 2200;
+
     let activeSlides = allSlides.slice();
     let currentPos = 0;
     let targetPos = 0;
@@ -1086,9 +1090,17 @@ isoKeys.forEach(key => {
     let lastActiveIdx = -1;
     let meterTicks = [];
     let wheelSnapTimer = null;
+    let autoWakeTimer = null;
     let lbCurrentIndex = 0;
     let lastTrigger = null;
     let lastRafTime = 0;
+    let isInView = true;
+    let isHoverPaused = false;
+    let isStageDragging = false;
+    let isMeterScrubbing = false;
+    let isSettlingToTarget = false;
+    let autoDirection = 1;
+    let autoResumeAt = 0;
 
     function mod(n, m) {
         return ((n % m) + m) % m;
@@ -1211,34 +1223,97 @@ isoKeys.forEach(key => {
         if (meterReticle) {
             let progress = 0.5;
             if (n > 1) {
-                const wrappedPos = circular ? mod(currentPos, n) : Math.max(0, Math.min(n - 1, currentPos));
-                progress = Math.max(0, Math.min(1, wrappedPos / (n - 1)));
+                if (circular) {
+                    const u = mod(currentPos, n);
+                    progress = u <= n - 1 ? u / (n - 1) : n - u;
+                } else {
+                    progress = Math.max(0, Math.min(1, currentPos / (n - 1)));
+                }
             }
             meterReticle.style.left = `calc(14px + (100% - 28px) * ${progress.toFixed(4)})`;
         }
     }
 
+    function pauseAutoTemporarily(ms = AUTO_COOLDOWN_MS) {
+        autoResumeAt = performance.now() + ms;
+        clearTimeout(autoWakeTimer);
+        autoWakeTimer = setTimeout(() => {
+            scheduleRender();
+        }, ms + 25);
+    }
+
+    function canAutoDrift(now) {
+        return (
+            !reducedMotionQuery.matches &&
+            isInView &&
+            !document.hidden &&
+            (!lightbox || lightbox.hidden) &&
+            !isStageDragging &&
+            !isMeterScrubbing &&
+            !isHoverPaused &&
+            now >= autoResumeAt &&
+            activeSlides.length > 1
+        );
+    }
+
     function tickAnimation(now) {
-        const diff = targetPos - currentPos;
-        if (reducedMotionQuery.matches || Math.abs(diff) < 0.0015) {
+        const timestamp = typeof now === 'number' ? now : performance.now();
+        const dt = lastRafTime ? Math.min(0.1, Math.max(0.004, (timestamp - lastRafTime) / 1000)) : 0.0167;
+        lastRafTime = timestamp;
+
+        if (reducedMotionQuery.matches) {
             currentPos = targetPos;
+            isSettlingToTarget = false;
             renderCylinderFrame();
             rafId = null;
             return;
         }
-        const timestamp = typeof now === 'number' ? now : performance.now();
-        const dt = lastRafTime ? Math.min(0.1, Math.max(0.004, (timestamp - lastRafTime) / 1000)) : 0.0167;
-        lastRafTime = timestamp;
-        const factor = 1 - Math.exp(-12 * dt);
-        currentPos += diff * factor;
-        renderCylinderFrame();
-        rafId = requestAnimationFrame(tickAnimation);
+
+        if (isSettlingToTarget) {
+            const diff = targetPos - currentPos;
+            if (Math.abs(diff) < 0.0018) {
+                currentPos = targetPos;
+                isSettlingToTarget = false;
+            } else {
+                const factor = 1 - Math.exp(-12 * dt);
+                currentPos += diff * factor;
+            }
+            renderCylinderFrame();
+        } else if (canAutoDrift(timestamp)) {
+            if (isCircularMode()) {
+                currentPos += AUTO_SPEED * dt;
+            } else {
+                const maxIdx = activeSlides.length - 1;
+                currentPos += autoDirection * AUTO_SPEED * dt;
+                if (currentPos >= maxIdx) {
+                    currentPos = maxIdx;
+                    autoDirection = -1;
+                    pauseAutoTemporarily(700);
+                } else if (currentPos <= 0) {
+                    currentPos = 0;
+                    autoDirection = 1;
+                    pauseAutoTemporarily(700);
+                }
+            }
+            targetPos = currentPos;
+            renderCylinderFrame();
+        }
+
+        if (isSettlingToTarget || canAutoDrift(timestamp)) {
+            rafId = requestAnimationFrame(tickAnimation);
+        } else {
+            rafId = null;
+        }
     }
 
     function scheduleRender() {
         if (reducedMotionQuery.matches) {
             currentPos = targetPos;
+            isSettlingToTarget = false;
             renderCylinderFrame();
+            return;
+        }
+        if (!isSettlingToTarget && !canAutoDrift(performance.now())) {
             return;
         }
         if (rafId === null) {
@@ -1249,14 +1324,17 @@ isoKeys.forEach(key => {
 
     function stepCarousel(delta) {
         if (!activeSlides.length) return;
+        pauseAutoTemporarily();
         const snapped = Math.round(targetPos) + delta;
         targetPos = clampOrWrapTarget(snapped);
+        isSettlingToTarget = true;
         scheduleRender();
     }
 
     function glideToSlideIndex(targetIdx) {
         const n = activeSlides.length;
         if (!n) return;
+        pauseAutoTemporarily();
         if (isCircularMode()) {
             let delta = mod(targetIdx - mod(Math.round(targetPos), n), n);
             if (delta > n / 2) delta -= n;
@@ -1264,6 +1342,7 @@ isoKeys.forEach(key => {
         } else {
             targetPos = Math.max(0, Math.min(n - 1, targetIdx));
         }
+        isSettlingToTarget = true;
         scheduleRender();
     }
 
@@ -1301,6 +1380,7 @@ isoKeys.forEach(key => {
         if (lastTrigger && typeof lastTrigger.focus === 'function') {
             lastTrigger.focus();
         }
+        pauseAutoTemporarily(1400);
     }
 
     // Category Filter Tabs
@@ -1322,7 +1402,10 @@ isoKeys.forEach(key => {
 
             currentPos = 0;
             targetPos = 0;
+            autoDirection = 1;
+            isSettlingToTarget = false;
             lastActiveIdx = -1;
+            pauseAutoTemporarily(1400);
             renderCylinderFrame();
         });
     });
@@ -1355,6 +1438,8 @@ isoKeys.forEach(key => {
         dragStartPos = currentPos;
         dragMoved = false;
         dragAxisLocked = null;
+        isStageDragging = false;
+        isSettlingToTarget = false;
         lastMoveX = e.clientX;
         lastMoveTime = performance.now();
         dragVelocity = 0;
@@ -1373,6 +1458,7 @@ isoKeys.forEach(key => {
             }
             dragAxisLocked = 'x';
             dragMoved = true;
+            isStageDragging = true;
             viewport.classList.add('is-dragging');
             try { viewport.setPointerCapture(e.pointerId); } catch (_) {}
         }
@@ -1395,11 +1481,14 @@ isoKeys.forEach(key => {
         const wasMoved = dragMoved;
         dragPointerId = null;
         dragAxisLocked = null;
+        isStageDragging = false;
         viewport.classList.remove('is-dragging');
 
         if (wasMoved) {
+            pauseAutoTemporarily();
             const momentumStops = Math.max(-1.6, Math.min(1.6, dragVelocity * 110));
             targetPos = clampOrWrapTarget(Math.round(currentPos + momentumStops));
+            isSettlingToTarget = true;
             scheduleRender();
             return;
         }
@@ -1413,6 +1502,8 @@ isoKeys.forEach(key => {
             } else {
                 glideToSlideIndex(slideIdx);
             }
+        } else {
+            scheduleRender();
         }
     }
 
@@ -1425,13 +1516,16 @@ isoKeys.forEach(key => {
         if (!horizontalIntent) return;
         e.preventDefault();
 
+        pauseAutoTemporarily();
         const rawDelta = Math.abs(e.deltaX) >= Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
         targetPos = clampOrWrapTarget(targetPos + rawDelta / 240);
+        isSettlingToTarget = true;
         scheduleRender();
 
         clearTimeout(wheelSnapTimer);
         wheelSnapTimer = setTimeout(() => {
             targetPos = clampOrWrapTarget(Math.round(targetPos));
+            isSettlingToTarget = true;
             scheduleRender();
         }, 160);
     }, { passive: false });
@@ -1448,19 +1542,24 @@ isoKeys.forEach(key => {
             const norm = Math.max(0, Math.min(1, (clientX - rect.left) / width));
             const desiredIdx = norm * (n - 1);
 
+            pauseAutoTemporarily();
             if (isCircularMode()) {
                 const currentWrapped = mod(currentPos, n);
-                const diff = desiredIdx - currentWrapped;
+                let diff = desiredIdx - currentWrapped;
+                if (diff > n / 2) diff -= n;
+                if (diff < -n / 2) diff += n;
                 targetPos = currentPos + diff;
             } else {
                 targetPos = desiredIdx;
             }
+            isSettlingToTarget = true;
             scheduleRender();
         }
 
         meterViewport.addEventListener('pointerdown', (e) => {
             if (e.button !== 0 && e.pointerType === 'mouse') return;
             meterScrubId = e.pointerId;
+            isMeterScrubbing = true;
             try { meterViewport.setPointerCapture(e.pointerId); } catch (_) {}
             scrubMeterToClientX(e.clientX);
         });
@@ -1473,13 +1572,49 @@ isoKeys.forEach(key => {
         function finishMeterScrub(e) {
             if (e.pointerId !== meterScrubId) return;
             meterScrubId = null;
+            isMeterScrubbing = false;
+            pauseAutoTemporarily();
             targetPos = clampOrWrapTarget(Math.round(targetPos));
+            isSettlingToTarget = true;
             scheduleRender();
         }
 
         meterViewport.addEventListener('pointerup', finishMeterScrub);
         meterViewport.addEventListener('pointercancel', finishMeterScrub);
     }
+
+    // Gentle hover pause on frames & controls so users can read or inspect cleanly
+    const hoverHoldSelector = '.ach-slide-frame, .ach-meter-bar, .ach-console-footer';
+    stage.addEventListener('pointerover', (e) => {
+        if (e.pointerType !== 'mouse' || !hoverCapableQuery.matches) return;
+        if (!e.target.closest(hoverHoldSelector) || isHoverPaused) return;
+        isHoverPaused = true;
+        targetPos = clampOrWrapTarget(Math.round(currentPos));
+        isSettlingToTarget = true;
+        scheduleRender();
+    });
+
+    stage.addEventListener('pointerout', (e) => {
+        if (e.pointerType !== 'mouse' || !hoverCapableQuery.matches) return;
+        if (!isHoverPaused) return;
+        if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(hoverHoldSelector)) return;
+        isHoverPaused = false;
+        scheduleRender();
+    });
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                isInView = entry.isIntersecting;
+                if (isInView) scheduleRender();
+            });
+        }, { threshold: 0.05 });
+        observer.observe(stage);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) scheduleRender();
+    });
 
     // Keyboard Support (Stage & Lightbox)
     stage.addEventListener('keydown', (e) => {
@@ -1519,6 +1654,7 @@ isoKeys.forEach(key => {
 
     buildExposureMeter();
     renderCylinderFrame();
+    scheduleRender();
 })();
 
 // =========================================
