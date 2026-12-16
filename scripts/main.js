@@ -6,7 +6,7 @@ if (typeof lucide !== 'undefined') {
 // Custom Cursor
 const cursorDot = document.querySelector('.cursor-dot');
 const cursorOutline = document.querySelector('.cursor-outline');
-const interactiveElements = document.querySelectorAll('a, button, input, textarea, .split-project-card, .cert-card, .ach-card, .filter-pill, .projects-toggle-btn, .experience-card, .contact-photo-tile, .icon-btn, .iso-key, .avatar-stage-wrap, .skill-orb');
+const interactiveElements = document.querySelectorAll('a, button, input, textarea, .split-project-card, .cert-card, .ach-slide, .ach-shutter-btn, .ach-inspect-btn, .ach-lb-close, .ach-lb-nav-btn, .filter-pill, .projects-toggle-btn, .experience-card, .contact-photo-tile, .icon-btn, .iso-key, .avatar-stage-wrap, .skill-orb');
 
 let lastX = 0;
 let lastY = 0;
@@ -1041,72 +1041,261 @@ isoKeys.forEach(key => {
         expandedText: 'Show Featured Certifications'
     });
 
-    initShowcase({
-        containerId: 'ach-grid',
-        wrapSelector: '.ach-card-wrap',
-        filterSelector: '.ach-filters .ach-filter-pill',
-        catDatasetKey: 'achCat',
-        filterDatasetKey: 'achFilter',
-        extraDatasetKey: 'achExtra',
-        toggleBtnId: 'ach-toggle-btn',
-        toggleLabelId: 'ach-toggle-label',
-        collapsedText: 'Show All 13 Achievements (7 more)',
-        expandedText: 'Show Featured Achievements'
-    });
 })();
 
 // =========================================
-// Achievement Photo Lightbox Modal
+// 3D Curved Achievements Carousel & Lightbox
 // =========================================
-(function initAchievementLightbox() {
+(function initAchievements3DCarouselAndLightbox() {
+    const stage = document.getElementById('ach-cinema-stage');
+    const viewport = document.getElementById('ach-cinema-viewport');
+    const track = document.getElementById('ach-cylinder-track');
+    if (!stage || !viewport || !track) return;
+
+    const allSlides = Array.from(track.querySelectorAll('.ach-slide'));
+    const filterButtons = Array.from(document.querySelectorAll('#achievements .ach-filter-pill'));
+    const prevBtn = document.getElementById('ach-prev-btn');
+    const nextBtn = document.getElementById('ach-next-btn');
+    const meterViewport = document.getElementById('ach-meter-viewport');
+    const meterScale = document.getElementById('ach-meter-scale');
+    const meterReticle = meterViewport ? meterViewport.querySelector('.ach-meter-reticle') : null;
+
+    const activeRankEl = document.getElementById('ach-active-rank');
+    const activeCatEl = document.getElementById('ach-active-cat');
+    const activeTitleEl = document.getElementById('ach-active-title');
+    const activeOrgEl = document.getElementById('ach-active-org');
+    const frameCounterEl = document.getElementById('ach-frame-counter');
+    const inspectBtn = document.getElementById('ach-inspect-btn');
+
     const lightbox = document.getElementById('ach-lightbox');
-    const grid = document.getElementById('ach-grid');
-    if (!lightbox || !grid) return;
+    const lbImg = document.getElementById('ach-lb-img');
+    const lbBadge = document.getElementById('ach-lb-badge');
+    const lbTitle = document.getElementById('ach-lb-title');
+    const lbOrg = document.getElementById('ach-lb-org');
+    const lbClose = document.getElementById('ach-lb-close');
+    const lbPrev = document.getElementById('ach-lb-prev');
+    const lbNext = document.getElementById('ach-lb-next');
 
-    const imgEl = document.getElementById('ach-lb-img');
-    const badgeEl = document.getElementById('ach-lb-badge');
-    const titleEl = document.getElementById('ach-lb-title');
-    const orgEl = document.getElementById('ach-lb-org');
-    const closeBtn = document.getElementById('ach-lb-close');
-    const prevBtn = document.getElementById('ach-lb-prev');
-    const nextBtn = document.getElementById('ach-lb-next');
+    if (!allSlides.length) return;
 
-    let visibleButtons = [];
-    let currentIndex = 0;
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let activeSlides = allSlides.slice();
+    let currentPos = 0;
+    let targetPos = 0;
+    let rafId = null;
+    let lastActiveIdx = -1;
+    let meterTicks = [];
+    let wheelSnapTimer = null;
+    let lbCurrentIndex = 0;
     let lastTrigger = null;
+    let lastRafTime = 0;
 
-    function renderSlide(idx) {
-        if (!visibleButtons.length) return;
-        currentIndex = (idx + visibleButtons.length) % visibleButtons.length;
-        const btn = visibleButtons[currentIndex];
-        const card = btn.closest('.ach-card');
-        const sourceImg = btn.querySelector('img');
-        const rank = btn.querySelector('.ach-rank-pill');
-        const title = card ? card.querySelector('.ach-card-title') : null;
-        const org = card ? card.querySelector('.ach-card-org') : null;
-
-        if (imgEl && sourceImg) {
-            imgEl.src = sourceImg.currentSrc || sourceImg.src;
-            imgEl.alt = sourceImg.alt || '';
-        }
-        if (badgeEl) badgeEl.textContent = rank ? rank.textContent : '';
-        if (titleEl) titleEl.textContent = title ? title.textContent : '';
-        if (orgEl) orgEl.textContent = org ? org.textContent : '';
+    function mod(n, m) {
+        return ((n % m) + m) % m;
     }
 
-    function openLightbox(triggerBtn) {
-        visibleButtons = Array.from(grid.querySelectorAll('.ach-card-wrap:not(.is-hidden) [data-ach-open]'));
-        const idx = visibleButtons.indexOf(triggerBtn);
-        if (idx === -1) return;
-        lastTrigger = triggerBtn;
-        renderSlide(idx);
+    function buildExposureMeter() {
+        if (!meterScale) return;
+        const stops = ['3', '2', '1', '0', '1', '2', '3'];
+        meterScale.innerHTML = '';
+        meterTicks = [];
+
+        const totalTicks = (stops.length - 1) * 3 + 1;
+        for (let i = 0; i < totalTicks; i++) {
+            const tick = document.createElement('span');
+            tick.className = 'ach-meter-tick';
+            if (i % 3 === 0) {
+                const stopLabel = stops[i / 3];
+                tick.classList.add('is-major');
+                if (i === 9) tick.classList.add('is-zero');
+
+                const num = document.createElement('span');
+                num.className = 'ach-meter-num';
+                num.textContent = stopLabel;
+                tick.appendChild(num);
+            }
+            meterScale.appendChild(tick);
+            meterTicks.push(tick);
+        }
+    }
+
+    function getStageGeometry() {
+        const w = viewport.clientWidth || window.innerWidth || 1080;
+        if (w < 620) {
+            return { stepPx: 222, tiltPerStep: 0.24, arcDepth: 480, baseZ: 135, perspective: 920 };
+        }
+        if (w < 920) {
+            return { stepPx: 278, tiltPerStep: 0.255, arcDepth: 680, baseZ: 170, perspective: 920 };
+        }
+        return { stepPx: 286, tiltPerStep: 0.265, arcDepth: 880, baseZ: 210, perspective: 920 };
+    }
+
+    function isCircularMode() {
+        return activeSlides.length >= 6;
+    }
+
+    function clampOrWrapTarget(pos) {
+        if (!activeSlides.length) return 0;
+        if (isCircularMode()) return pos;
+        return Math.max(0, Math.min(activeSlides.length - 1, pos));
+    }
+
+    function getNormalizedIndex(pos) {
+        const n = activeSlides.length;
+        if (!n) return 0;
+        if (isCircularMode()) return mod(Math.round(pos), n);
+        return Math.max(0, Math.min(n - 1, Math.round(pos)));
+    }
+
+    function updateMetadataConsole(idx) {
+        const slide = activeSlides[idx];
+        if (!slide) return;
+
+        if (activeRankEl) activeRankEl.textContent = slide.dataset.rank || '';
+        if (activeCatEl) activeCatEl.textContent = slide.dataset.catLabel || '';
+        if (activeTitleEl) activeTitleEl.textContent = slide.dataset.title || '';
+        if (activeOrgEl) activeOrgEl.textContent = slide.dataset.org || '';
+        if (frameCounterEl) {
+            const cur = String(idx + 1).padStart(2, '0');
+            const tot = String(activeSlides.length).padStart(2, '0');
+            frameCounterEl.textContent = `${cur} / ${tot}`;
+        }
+    }
+
+    function renderCylinderFrame() {
+        const n = activeSlides.length;
+        if (!n) return;
+
+        const { stepPx, tiltPerStep, arcDepth, baseZ, perspective } = getStageGeometry();
+        const circular = isCircularMode();
+        const centerIdx = getNormalizedIndex(currentPos);
+
+        if (centerIdx !== lastActiveIdx) {
+            lastActiveIdx = centerIdx;
+            updateMetadataConsole(centerIdx);
+        }
+
+        for (let i = 0; i < n; i++) {
+            const slide = activeSlides[i];
+            let delta = i - currentPos;
+
+            if (circular) {
+                delta = mod(delta, n);
+                if (delta > n / 2) delta -= n;
+            }
+
+            const absDelta = Math.abs(delta);
+            const isCenter = i === centerIdx && absDelta < 0.55;
+            slide.classList.toggle('is-center', isCenter);
+
+            if (absDelta > 2.65) {
+                slide.style.opacity = '0';
+                slide.style.pointerEvents = 'none';
+                slide.style.zIndex = '0';
+                continue;
+            }
+
+            const theta = Math.max(-0.74, Math.min(0.74, delta * tiltPerStep));
+            const z = arcDepth * (1 - Math.cos(theta)) - baseZ;
+            const screenScale = perspective / (perspective - z);
+            const spreadDelta = delta * (1 + 0.025 * absDelta * absDelta);
+            const x = (stepPx * spreadDelta) / screenScale;
+            const opacity = absDelta > 2.05 ? Math.max(0, 1 - (absDelta - 2.05) / 0.6) : 1;
+
+            slide.style.transform = `translate3d(${x.toFixed(2)}px, 0px, ${z.toFixed(2)}px) rotateY(${(-theta).toFixed(4)}rad)`;
+            slide.style.opacity = opacity.toFixed(3);
+            slide.style.pointerEvents = opacity > 0.15 ? 'auto' : 'none';
+            slide.style.zIndex = String(Math.round(100 - absDelta * 20));
+        }
+
+        if (meterReticle) {
+            let progress = 0.5;
+            if (n > 1) {
+                const wrappedPos = circular ? mod(currentPos, n) : Math.max(0, Math.min(n - 1, currentPos));
+                progress = Math.max(0, Math.min(1, wrappedPos / (n - 1)));
+            }
+            meterReticle.style.left = `calc(14px + (100% - 28px) * ${progress.toFixed(4)})`;
+        }
+    }
+
+    function tickAnimation(now) {
+        const diff = targetPos - currentPos;
+        if (reducedMotionQuery.matches || Math.abs(diff) < 0.0015) {
+            currentPos = targetPos;
+            renderCylinderFrame();
+            rafId = null;
+            return;
+        }
+        const timestamp = typeof now === 'number' ? now : performance.now();
+        const dt = lastRafTime ? Math.min(0.1, Math.max(0.004, (timestamp - lastRafTime) / 1000)) : 0.0167;
+        lastRafTime = timestamp;
+        const factor = 1 - Math.exp(-12 * dt);
+        currentPos += diff * factor;
+        renderCylinderFrame();
+        rafId = requestAnimationFrame(tickAnimation);
+    }
+
+    function scheduleRender() {
+        if (reducedMotionQuery.matches) {
+            currentPos = targetPos;
+            renderCylinderFrame();
+            return;
+        }
+        if (rafId === null) {
+            lastRafTime = performance.now();
+            rafId = requestAnimationFrame(tickAnimation);
+        }
+    }
+
+    function stepCarousel(delta) {
+        if (!activeSlides.length) return;
+        const snapped = Math.round(targetPos) + delta;
+        targetPos = clampOrWrapTarget(snapped);
+        scheduleRender();
+    }
+
+    function glideToSlideIndex(targetIdx) {
+        const n = activeSlides.length;
+        if (!n) return;
+        if (isCircularMode()) {
+            let delta = mod(targetIdx - mod(Math.round(targetPos), n), n);
+            if (delta > n / 2) delta -= n;
+            targetPos = Math.round(targetPos) + delta;
+        } else {
+            targetPos = Math.max(0, Math.min(n - 1, targetIdx));
+        }
+        scheduleRender();
+    }
+
+    function renderLightbox(idx) {
+        const n = activeSlides.length;
+        if (!lightbox || !n) return;
+        lbCurrentIndex = mod(idx, n);
+        const slide = activeSlides[lbCurrentIndex];
+        const sourceImg = slide.querySelector('img');
+
+        if (lbImg && sourceImg) {
+            lbImg.src = sourceImg.currentSrc || sourceImg.src;
+            lbImg.alt = sourceImg.alt || '';
+        }
+        if (lbBadge) lbBadge.textContent = slide.dataset.rank || '';
+        if (lbTitle) lbTitle.textContent = slide.dataset.title || '';
+        if (lbOrg) lbOrg.textContent = slide.dataset.org || '';
+
+        glideToSlideIndex(lbCurrentIndex);
+    }
+
+    function openLightboxAt(idx, triggerEl) {
+        if (!lightbox || !activeSlides.length) return;
+        lastTrigger = triggerEl || inspectBtn;
+        renderLightbox(idx);
         lightbox.hidden = false;
         document.body.style.overflow = 'hidden';
-        if (closeBtn) closeBtn.focus();
+        if (lbClose) lbClose.focus();
     }
 
     function closeLightbox() {
-        if (lightbox.hidden) return;
+        if (!lightbox || lightbox.hidden) return;
         lightbox.hidden = true;
         document.body.style.overflow = '';
         if (lastTrigger && typeof lastTrigger.focus === 'function') {
@@ -1114,25 +1303,222 @@ isoKeys.forEach(key => {
         }
     }
 
-    grid.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-ach-open]');
-        if (btn) openLightbox(btn);
+    // Category Filter Tabs
+    filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const filterVal = btn.dataset.achFilter || 'all';
+            filterButtons.forEach((b) => {
+                const isSelected = b === btn;
+                b.classList.toggle('active', isSelected);
+                b.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            });
+
+            activeSlides = [];
+            allSlides.forEach((slide) => {
+                const match = filterVal === 'all' || slide.dataset.achCat === filterVal;
+                slide.classList.toggle('is-filtered-out', !match);
+                if (match) activeSlides.push(slide);
+            });
+
+            currentPos = 0;
+            targetPos = 0;
+            lastActiveIdx = -1;
+            renderCylinderFrame();
+        });
     });
 
-    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
-    if (prevBtn) prevBtn.addEventListener('click', () => renderSlide(currentIndex - 1));
-    if (nextBtn) nextBtn.addEventListener('click', () => renderSlide(currentIndex + 1));
+    // Shutter Prev / Next Controls & Inspect Button
+    if (prevBtn) prevBtn.addEventListener('click', () => stepCarousel(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => stepCarousel(1));
+    if (inspectBtn) {
+        inspectBtn.addEventListener('click', () => {
+            openLightboxAt(getNormalizedIndex(currentPos), inspectBtn);
+        });
+    }
 
-    lightbox.querySelectorAll('[data-ach-close]').forEach((el) => {
-        el.addEventListener('click', closeLightbox);
+    // Stage Pointer Drag / Swipe + Tap to Glide or Open Lightbox
+    let dragPointerId = null;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let dragStartPos = 0;
+    let dragMoved = false;
+    let dragAxisLocked = null;
+    let lastMoveX = 0;
+    let lastMoveTime = 0;
+    let dragVelocity = 0;
+
+    viewport.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        dragPointerId = e.pointerId;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        dragStartPos = currentPos;
+        dragMoved = false;
+        dragAxisLocked = null;
+        lastMoveX = e.clientX;
+        lastMoveTime = performance.now();
+        dragVelocity = 0;
     });
+
+    viewport.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== dragPointerId) return;
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+
+        if (!dragAxisLocked) {
+            if (Math.hypot(dx, dy) < 6) return;
+            if (Math.abs(dy) > Math.abs(dx) * 1.15) {
+                dragPointerId = null;
+                return;
+            }
+            dragAxisLocked = 'x';
+            dragMoved = true;
+            viewport.classList.add('is-dragging');
+            try { viewport.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+
+        const { stepPx } = getStageGeometry();
+        const nextPos = clampOrWrapTarget(dragStartPos - dx / stepPx);
+        const now = performance.now();
+        const dt = Math.max(8, now - lastMoveTime);
+        dragVelocity = -(e.clientX - lastMoveX) / stepPx / dt;
+        lastMoveX = e.clientX;
+        lastMoveTime = now;
+
+        targetPos = nextPos;
+        currentPos = nextPos;
+        renderCylinderFrame();
+    });
+
+    function finishStagePointer(e) {
+        if (e.pointerId !== dragPointerId) return;
+        const wasMoved = dragMoved;
+        dragPointerId = null;
+        dragAxisLocked = null;
+        viewport.classList.remove('is-dragging');
+
+        if (wasMoved) {
+            const momentumStops = Math.max(-1.6, Math.min(1.6, dragVelocity * 110));
+            targetPos = clampOrWrapTarget(Math.round(currentPos + momentumStops));
+            scheduleRender();
+            return;
+        }
+
+        const clickedSlide = e.target.closest('.ach-slide');
+        if (clickedSlide) {
+            const slideIdx = activeSlides.indexOf(clickedSlide);
+            if (slideIdx === -1) return;
+            if (slideIdx === getNormalizedIndex(currentPos)) {
+                openLightboxAt(slideIdx, inspectBtn);
+            } else {
+                glideToSlideIndex(slideIdx);
+            }
+        }
+    }
+
+    viewport.addEventListener('pointerup', finishStagePointer);
+    viewport.addEventListener('pointercancel', finishStagePointer);
+
+    // Horizontal Trackpad / Shift+Wheel Scrubbing (never blocks vertical page scroll)
+    viewport.addEventListener('wheel', (e) => {
+        const horizontalIntent = Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey;
+        if (!horizontalIntent) return;
+        e.preventDefault();
+
+        const rawDelta = Math.abs(e.deltaX) >= Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        targetPos = clampOrWrapTarget(targetPos + rawDelta / 240);
+        scheduleRender();
+
+        clearTimeout(wheelSnapTimer);
+        wheelSnapTimer = setTimeout(() => {
+            targetPos = clampOrWrapTarget(Math.round(targetPos));
+            scheduleRender();
+        }, 160);
+    }, { passive: false });
+
+    // Exposure Meter Bar Click & Drag Scrubbing
+    if (meterViewport) {
+        let meterScrubId = null;
+
+        function scrubMeterToClientX(clientX) {
+            const n = activeSlides.length;
+            if (n <= 1) return;
+            const rect = (meterScale || meterViewport).getBoundingClientRect();
+            const width = Math.max(1, rect.width);
+            const norm = Math.max(0, Math.min(1, (clientX - rect.left) / width));
+            const desiredIdx = norm * (n - 1);
+
+            if (isCircularMode()) {
+                const currentWrapped = mod(currentPos, n);
+                const diff = desiredIdx - currentWrapped;
+                targetPos = currentPos + diff;
+            } else {
+                targetPos = desiredIdx;
+            }
+            scheduleRender();
+        }
+
+        meterViewport.addEventListener('pointerdown', (e) => {
+            if (e.button !== 0 && e.pointerType === 'mouse') return;
+            meterScrubId = e.pointerId;
+            try { meterViewport.setPointerCapture(e.pointerId); } catch (_) {}
+            scrubMeterToClientX(e.clientX);
+        });
+
+        meterViewport.addEventListener('pointermove', (e) => {
+            if (e.pointerId !== meterScrubId) return;
+            scrubMeterToClientX(e.clientX);
+        });
+
+        function finishMeterScrub(e) {
+            if (e.pointerId !== meterScrubId) return;
+            meterScrubId = null;
+            targetPos = clampOrWrapTarget(Math.round(targetPos));
+            scheduleRender();
+        }
+
+        meterViewport.addEventListener('pointerup', finishMeterScrub);
+        meterViewport.addEventListener('pointercancel', finishMeterScrub);
+    }
+
+    // Keyboard Support (Stage & Lightbox)
+    stage.addEventListener('keydown', (e) => {
+        if (lightbox && !lightbox.hidden) return;
+        if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            stepCarousel(-1);
+        } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            stepCarousel(1);
+        } else if (e.key === 'Enter') {
+            if (e.target === stage || e.target === viewport) {
+                e.preventDefault();
+                openLightboxAt(getNormalizedIndex(currentPos), inspectBtn);
+            }
+        }
+    });
+
+    if (lbClose) lbClose.addEventListener('click', closeLightbox);
+    if (lbPrev) lbPrev.addEventListener('click', () => renderLightbox(lbCurrentIndex - 1));
+    if (lbNext) lbNext.addEventListener('click', () => renderLightbox(lbCurrentIndex + 1));
+
+    if (lightbox) {
+        lightbox.querySelectorAll('[data-ach-close]').forEach((el) => {
+            el.addEventListener('click', closeLightbox);
+        });
+    }
 
     document.addEventListener('keydown', (e) => {
-        if (lightbox.hidden) return;
+        if (!lightbox || lightbox.hidden) return;
         if (e.key === 'Escape') closeLightbox();
-        else if (e.key === 'ArrowLeft') renderSlide(currentIndex - 1);
-        else if (e.key === 'ArrowRight') renderSlide(currentIndex + 1);
+        else if (e.key === 'ArrowLeft') renderLightbox(lbCurrentIndex - 1);
+        else if (e.key === 'ArrowRight') renderLightbox(lbCurrentIndex + 1);
     });
+
+    window.addEventListener('resize', renderCylinderFrame, { passive: true });
+
+    buildExposureMeter();
+    renderCylinderFrame();
 })();
 
 // =========================================
