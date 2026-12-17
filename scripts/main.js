@@ -1024,7 +1024,7 @@ isoKeys.forEach(key => {
         extraDatasetKey: 'extra',
         toggleBtnId: 'projects-toggle-btn',
         toggleLabelId: 'projects-toggle-label',
-        collapsedText: 'Show All 11 Projects (5 more)',
+        collapsedText: 'Show All 12 Projects (6 more)',
         expandedText: 'Show Fewer Projects'
     });
 
