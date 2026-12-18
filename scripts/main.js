@@ -6,7 +6,7 @@ if (typeof lucide !== 'undefined') {
 // Custom Cursor
 const cursorDot = document.querySelector('.cursor-dot');
 const cursorOutline = document.querySelector('.cursor-outline');
-const interactiveElements = document.querySelectorAll('a, button, input, textarea, .split-project-card, .cert-card, .ach-slide, .ach-shutter-btn, .ach-inspect-btn, .ach-lb-close, .ach-lb-nav-btn, .hero-scroll-cue, .filter-pill, .projects-toggle-btn, .experience-card, .contact-photo-tile, .icon-btn, .iso-key, .avatar-stage-wrap, .skill-orb');
+const interactiveElements = document.querySelectorAll('a, button, input, textarea, .split-project-card, .cert-card, .ach-slide, .ach-shutter-btn, .ach-inspect-btn, .ach-lb-close, .ach-lb-nav-btn, .hero-scroll-cue, .filter-pill, .projects-toggle-btn, .experience-card, .icon-btn, .iso-key, .avatar-stage-wrap, .skill-orb');
 
 let lastX = 0;
 let lastY = 0;
