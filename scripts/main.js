@@ -6,7 +6,7 @@ if (typeof lucide !== 'undefined') {
 // Custom Cursor
 const cursorDot = document.querySelector('.cursor-dot');
 const cursorOutline = document.querySelector('.cursor-outline');
-const interactiveElements = document.querySelectorAll('a, button, input, textarea, .split-project-card, .cert-card, .ach-slide, .ach-shutter-btn, .ach-inspect-btn, .ach-lb-close, .ach-lb-nav-btn, .filter-pill, .projects-toggle-btn, .experience-card, .contact-photo-tile, .icon-btn, .iso-key, .avatar-stage-wrap, .skill-orb');
+const interactiveElements = document.querySelectorAll('a, button, input, textarea, .split-project-card, .cert-card, .ach-slide, .ach-shutter-btn, .ach-inspect-btn, .ach-lb-close, .ach-lb-nav-btn, .hero-scroll-cue, .filter-pill, .projects-toggle-btn, .experience-card, .contact-photo-tile, .icon-btn, .iso-key, .avatar-stage-wrap, .skill-orb');
 
 let lastX = 0;
 let lastY = 0;
@@ -1703,4 +1703,109 @@ isoKeys.forEach(key => {
             setMenuOpen(false);
         }
     }, { passive: true });
+})();
+
+// =========================================
+// Hero First View Scroll-Driven Rise Reveal
+// =========================================
+(function initHeroScrollRise() {
+    const heroSection = document.getElementById('hero');
+    const displayWrap = document.getElementById('hero-display-wrap');
+    const portraitLayer = document.getElementById('hero-portrait-layer');
+    const dock = document.getElementById('hero-reveal-dock');
+    const scrollCue = document.getElementById('hero-scroll-cue');
+    if (!heroSection || !displayWrap || !portraitLayer || !dock) return;
+
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let currentProgress = 0;
+    let targetProgress = 0;
+    let rafId = null;
+
+    function clamp01(v) {
+        return v < 0 ? 0 : (v > 1 ? 1 : v);
+    }
+
+    function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+    }
+
+    function computeTargetProgress() {
+        const rect = heroSection.getBoundingClientRect();
+        const scrollRange = Math.max(1, heroSection.offsetHeight - window.innerHeight);
+        return clamp01(-rect.top / scrollRange);
+    }
+
+    function applyHeroProgress(progress) {
+        if (reducedMotionQuery.matches) return;
+
+        // 1. Display Typography gently recedes & lifts slightly behind rising cutout
+        const titleT = easeOutCubic(clamp01(progress / 0.9));
+        displayWrap.style.transform = `translate3d(0, ${(-titleT * 26).toFixed(1)}px, 0) scale(${(1 - titleT * 0.045).toFixed(4)})`;
+
+        // 2. Cutout Portrait rises from bottom edge in front of DEVELOPER / AI ENGINEER
+        const portraitT = easeOutCubic(clamp01(progress / 0.50));
+        const portraitOp = clamp01(progress / 0.10);
+        const portraitY = (1 - portraitT) * 102;
+        const portraitScale = 0.94 + 0.06 * portraitT;
+        portraitLayer.style.opacity = portraitOp.toFixed(3);
+        portraitLayer.style.transform = `translate3d(-50%, ${portraitY.toFixed(2)}%, 0) scale(${portraitScale.toFixed(3)})`;
+
+        // 3. Intro Dock & CTAs rise smoothly upward over lower edge once portrait appears
+        const dockT = easeOutCubic(clamp01((progress - 0.38) / 0.46));
+        const dockY = (1 - dockT) * 68;
+        const dockScale = 0.97 + 0.03 * dockT;
+        dock.style.opacity = dockT.toFixed(3);
+        dock.style.transform = `translate3d(-50%, ${dockY.toFixed(1)}px, 0) scale(${dockScale.toFixed(3)})`;
+        dock.style.pointerEvents = dockT > 0.35 ? 'auto' : 'none';
+
+        // 4. Initial Scroll Cue fades out softly on first scroll
+        if (scrollCue) {
+            const cueOp = clamp01(1 - progress / 0.14);
+            scrollCue.style.opacity = cueOp.toFixed(3);
+            scrollCue.style.transform = `translate3d(-50%, ${(progress * 18).toFixed(1)}px, 0)`;
+            scrollCue.style.pointerEvents = cueOp > 0.2 ? 'auto' : 'none';
+        }
+    }
+
+    function stepHeroAnimation() {
+        if (reducedMotionQuery.matches) {
+            rafId = null;
+            return;
+        }
+        const diff = targetProgress - currentProgress;
+        if (Math.abs(diff) < 0.0008) {
+            currentProgress = targetProgress;
+            applyHeroProgress(currentProgress);
+            rafId = null;
+            return;
+        }
+        currentProgress += diff * 0.18;
+        applyHeroProgress(currentProgress);
+        rafId = requestAnimationFrame(stepHeroAnimation);
+    }
+
+    function onHeroScroll() {
+        if (reducedMotionQuery.matches) return;
+        targetProgress = computeTargetProgress();
+        if (rafId === null) {
+            rafId = requestAnimationFrame(stepHeroAnimation);
+        }
+    }
+
+    if (scrollCue) {
+        scrollCue.addEventListener('click', () => {
+            const scrollRange = Math.max(0, heroSection.offsetHeight - window.innerHeight);
+            window.scrollTo({
+                top: Math.round(scrollRange * 0.88),
+                behavior: reducedMotionQuery.matches ? 'auto' : 'smooth'
+            });
+        });
+    }
+
+    window.addEventListener('scroll', onHeroScroll, { passive: true });
+    window.addEventListener('resize', onHeroScroll, { passive: true });
+
+    targetProgress = computeTargetProgress();
+    currentProgress = targetProgress;
+    applyHeroProgress(currentProgress);
 })();
