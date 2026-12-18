@@ -333,6 +333,10 @@ html:not(.dark) .hero-kicker {
     justify-content: center;
 }
 
+.hero-word-gap {
+    display: inline;
+}
+
 .hero-display-line {
     display: block;
     font-family: var(--font-editorial);
@@ -2850,20 +2854,41 @@ html:not(.dark) .isometric-keyboard {
         min-height: 192vh;
         padding: 0;
     }
+    .hero-sticky-stage {
+        padding: calc(var(--nav-h, 64px) + 6px) 2.5% 18px;
+    }
     .hero-display-wrap {
-        padding-bottom: 18vh;
+        padding-bottom: 6vh;
     }
     .hero-kicker {
-        font-size: 0.64rem;
-        letter-spacing: 0.18em;
-        margin-bottom: 0.85rem;
+        font-size: 0.68rem;
+        letter-spacing: 0.19em;
+        margin-bottom: 0.95rem;
+    }
+    .hero-display-title {
+        gap: 0.08em;
+    }
+    .hero-word-gap {
+        display: block;
+        height: 0.08em;
     }
     .hero-display-line {
-        font-size: clamp(1.72rem, 8.6vw, 3.35rem);
+        font-size: clamp(2.65rem, 14.2vw, 4.6rem);
+        font-weight: 600;
+        line-height: 0.98;
+        letter-spacing: -0.03em;
+        transform: scaleY(1.12);
+        transform-origin: center center;
     }
     .hero-portrait-layer {
-        height: min(60vh, 520px);
-        width: 96vw;
+        height: min(68vh, 590px);
+        width: auto;
+        max-width: none;
+    }
+    .hero-portrait-cutout {
+        height: 100%;
+        width: auto;
+        max-width: none;
     }
     .hero-reveal-dock {
         bottom: 12px;
