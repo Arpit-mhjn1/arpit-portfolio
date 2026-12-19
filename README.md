@@ -80,7 +80,7 @@ Editorial alternating case-study rows (`11` projects) with category filters (`Al
   1. **ClearSpeak** (*AI & Computer Vision*) — Real-time ISL translator powered by MediaPipe & AI (`https://clear-speak-iota.vercel.app`).
   2. **CrimsonVault** (*Enterprise FinTech*) — Java & Spring Boot loan application management platform (`https://crimsonvault-api.vercel.app/`).
   3. **AI Interview Coach** (*Generative AI*) — Groq Llama 3 mock interview coach (`https://ainterviewpreperation.streamlit.app/`).
-  4. **Campus Event Management** (*Full-Stack Web*) — Campus event tracking platform (`https://edc-event-manager-1.onrender.com`).
+  4. **CampusSync** (*Full-Stack Web*) — Campus event tracking platform (`https://edc-event-manager-1.onrender.com`).
   5. **Dropix** (*Cloud Storage App*) — Cloud file-sharing app with auth (`https://dropix-6267.onrender.com/`).
   6. **Design Hub** (*UI / UX Platform*) — Creative portfolio and asset showcase (`https://thedesignhub.my.canva.site/`).
   7. **Algerian Forest Fire Prediction** (*Machine Learning*) — Scikit-learn predictive risk model (`https://algerian-forest-fire-prediction1.streamlit.app/`).
