@@ -67,28 +67,28 @@ A glassmorphic timeline rail with color-coded accent nodes and GSAP scroll revea
 
 ---
 
-### 🌓 7. Dual Theme Support (Dark & Light Modes)
+### 🌓 7. Dual Theme Support & Mobile Capsule Navigation
 - **Glassmorphism Design System:** Clean frosted-glass navigation bar, cards, and buttons.
-- **Instant Theme Switcher:** Seamless one-click toggle between sleek deep-space Dark Mode and crisp Light Mode.
+- **Compact Mobile Capsule Navbar (`<= 900px`):** Narrow floating top pill bar (`max-width: 410px` / `350px`) with quick social/theme actions and a 2-column glassmorphic navigation drawer.
+- **Instant Theme Switcher:** Seamless one-click toggle between sleek deep-space Dark Mode and sunlit cloud Light Mode.
 
 ---
 
-### 🚀 8. Selected Projects Showcase & Jelly Scroll Physics
-Editorial alternating case-study rows (`11` projects) with category filters (`All (11)`, `AI & ML (5)`, `Full-Stack (3)`, `Web & UI (3)`), an expand/collapse toggle (`Show All 11 Projects`), and tactile **Jelly Scroll** physics:
-- **Jelly Scroll Spring Physics:** Cards subtly skew (`skewY`), tilt (`rotateX`), lag (`translate3d`), and conserve volume (`scaleX`/`scaleY`) in response to scroll velocity, acceleration, and deceleration via a soft-knee `Math.tanh` response curve, settling smoothly when scrolling stops.
-- **Performance & Accessibility Guards:** Runs `requestAnimationFrame` on demand (shutting down completely at rest), scopes `will-change: transform` only to actively flexing cards, and automatically falls back to crisp static cards on mobile/touch devices (`<= 768px` or coarse pointer), `prefers-reduced-motion: reduce`, constrained hardware, and sustained low-FPS frames.
-- **Featured Builds:**
+### 🚀 8. Selected Projects Showcase (Split Glass Cards + Filters)
+`12` projects presented on `1px` frosted-glass split cards (`16:9` previews above clean metadata blocks) with category-tinted pills, emerald live status dots, smooth hover/filter transitions, category filter tabs (`All (12)`, `AI & ML (6)`, `Full-Stack (3)`, `Web & UI (3)`), and an expand/collapse toggle (`Show All 12 Projects (6 more)`):
+- **Featured & Expandable Builds:**
   1. **ClearSpeak** (*AI & Computer Vision*) — Real-time ISL translator powered by MediaPipe & AI (`https://clear-speak-iota.vercel.app`).
-  2. **CrimsonVault** (*Enterprise FinTech*) — Java & Spring Boot loan application management platform (`https://crimsonvault-api.vercel.app/`).
-  3. **AI Interview Coach** (*Generative AI*) — Groq Llama 3 mock interview coach (`https://ainterviewpreperation.streamlit.app/`).
-  4. **CampusSync** (*Full-Stack Web*) — Campus event tracking platform (`https://edc-event-manager-1.onrender.com`).
-  5. **Dropix** (*Cloud Storage App*) — Cloud file-sharing app with auth (`https://dropix-6267.onrender.com/`).
-  6. **Design Hub** (*UI / UX Platform*) — Creative portfolio and asset showcase (`https://thedesignhub.my.canva.site/`).
-  7. **Algerian Forest Fire Prediction** (*Machine Learning*) — Scikit-learn predictive risk model (`https://algerian-forest-fire-prediction1.streamlit.app/`).
-  8. **News Application** (*Android / API*) — Real-time Java/XML RESTful news aggregator (`https://github.com/Arpit-mhjn1/News-Application`).
-  9. **Stock Prediction** (*Data Science*) — Market trend forecasting notebook (Pandas).
-  10. **Movie Rating Prediction** (*Machine Learning*) — Personalized rating prediction model (Scikit-learn/Python).
-  11. **Library Management System** (*Web Application*) — Web-based library inventory & borrowing tracker (`https://github.com/Arpit-mhjn1/Library-Management-System`).
+  2. **Docly** (*RAG & Document Intelligence*) — SaaS RAG platform built with FastAPI, PostgreSQL pgvector, Qdrant, and Next.js 15 for cited PDF research (`https://github.com/Arpit-mhjn1/ai-research-platform`).
+  3. **CrimsonVault** (*Enterprise FinTech*) — Java & Spring Boot loan application management platform (`https://crimsonvault-api.vercel.app/`).
+  4. **AI Interview Coach** (*Generative AI*) — Groq Llama 3 mock interview coach (`https://ainterviewpreperation.streamlit.app/`).
+  5. **CampusSync** (*Full-Stack Web*) — Campus event & EDC management portal (`https://edc-event-manager-1.onrender.com`).
+  6. **Dropix** (*Cloud Storage App*) — Cloud file-sharing app with auth (`https://dropix-6267.onrender.com/`).
+  7. **Design Hub** (*UI / UX Platform*) — Creative portfolio and asset showcase (`https://thedesignhub.my.canva.site/`).
+  8. **Algerian Forest Fire Prediction** (*Machine Learning*) — Scikit-learn predictive risk model (`https://algerian-forest-fire-prediction1.streamlit.app/`).
+  9. **News Application** (*Android / API*) — Real-time Java/XML RESTful news aggregator (`https://github.com/Arpit-mhjn1/News-Application`).
+  10. **Stock Prediction** (*Data Science*) — Market trend forecasting notebook (Pandas).
+  11. **Movie Rating Prediction** (*Machine Learning*) — Personalized rating prediction model (Scikit-learn/Python).
+  12. **Library Management System** (*Web Application*) — Web-based library inventory & borrowing tracker (`https://github.com/Arpit-mhjn1/Library-Management-System`).
 
 ---
 
