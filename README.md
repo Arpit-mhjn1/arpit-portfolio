@@ -2,17 +2,18 @@
 
 **Live Site:** [https://arpit-mhjn1.github.io/arpit-portfolio/](https://arpit-mhjn1.github.io/arpit-portfolio/)
 
-An ultra-modern, interactive, and visually immersive personal developer portfolio built for **Arpit Mahajan** (*Aspiring Software Engineer | Java & Spring Boot Developer | AI & Machine Learning Enthusiast*).
+An ultra-modern, interactive, and visually immersive personal developer portfolio built for **Arpit Mahajan** (*AI & ML Engineer | Full-Stack Developer | Open to Internships*).
 
-Featuring a centered editorial hero layout (**Cormorant Garamond** & **Plus Jakarta Sans**), real-time celestial simulations, a scroll-driven 360° 3D volumetric avatar with flowing resume skills, a 24-key interactive 3D isometric musical keyboard, a Figma-designed Experience timeline, Jelly Scroll project cards, custom liquid cursor physics, and sleek glassmorphic UI.
+Featuring a scroll-driven editorial First View (**Cormorant Garamond**, **Outfit**, & **Plus Jakarta Sans**) with a rising transparent portrait cutout, real-time celestial simulations, a scroll-driven 360° 3D volumetric avatar with flowing resume skills, a 24-key interactive 3D isometric musical keyboard, a Figma-designed Experience timeline, Split Glass project cards (`12` builds), `30` verified certifications, an auto-rotating **3D Curved Concave Achievements Carousel** with a camera exposure meter, compact mobile capsule navigation, custom liquid cursor physics, and dual Dark/Light themes.
 
 ---
 
 ## 🌟 Key Features & Highlights
 
-### ✨ 1. Centered Hero & Editorial Typography
-- **Editorial Font Pairing:** Combines **Cormorant Garamond** display headlines with **Outfit** headings and **Plus Jakarta Sans** UI/body typography.
-- **Centered Hero Stage:** Clean, distraction-free hero presentation with smooth GSAP reveal animations.
+### ✨ 1. Editorial First View & Scroll-Driven Rising Reveal
+- **Monumental Typography Opening:** Full-viewport `Cormorant Garamond` uppercase display lockup (`MY PORTFOLIO` / `DEVELOPER` / `AI ENGINEER` on desktop; edge-to-edge 5-band stack on mobile) paired with the `ARPIT MAHAJAN • AI & ML ENGINEER` kicker and `Scroll to explore` button.
+- **Sticky Scroll Choreography:** Inside a `100dvh` sticky stage driven by a custom `requestAnimationFrame` scroll controller, your `1254×1254` transparent studio cutout (`assets/Arpit-Mahajan-cutout.png`) rises smoothly from below in front of the background typography, followed by a frosted glass intro dock with your tagline, summary bio, and CTA links (`View Resume`, `GitHub`, `LinkedIn`, `Contact Me`).
+- **Dual Theme & Accessibility Adaptation:** Uses luminous white typography in Dark Mode and crisp dark-ink serif contrast over clouds in Light Mode, with a full static layout fallback under `prefers-reduced-motion: reduce`.
 
 ### 🌌 2. Live Solar System Orrery & Cosmic Background
 - **Real-Time HTML5 Canvas Engine:** Renders a continuous, high-performance cosmic background behind the entire application.
