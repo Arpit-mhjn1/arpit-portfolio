@@ -92,7 +92,20 @@ A glassmorphic timeline rail with color-coded accent nodes and GSAP scroll revea
 
 ---
 
-### ✉️ 9. Contact Section & Portrait Tile
+### 🎓 9. Licenses & Certifications (`30` Verified Credentials)
+- **Filterable Credential Showcase:** Organized across **All (30)**, **AI & Data (11)**, **Cloud & Security (6)**, **Software & CS (8)**, and **Leadership & Biz (5)** with expandable `Show All 30 Certifications (24 more)` view.
+- **Direct Verification:** Displays issuer branding, credential metadata, skills, and `Show Credential` links directly to LinkedIn/issuer portals.
+
+---
+
+### 🏆 10. Honors & Achievements (3D Curved Concave Carousel)
+- **Concave Cylindrical 3D Projection:** Maps `13` achievement photographs onto the inside arc of a 3D cylinder (`translate3d` + `rotateY`) framed by curved SVG top/bottom barrel masks and crimson/obsidian theater vignettes.
+- **Autonomous Rotation & Smart Pause:** Smoothly auto-rotates continuously (`0.28` slides/sec with circular wrap for `>= 6` items and ping-pong reversal for smaller categories), pauses and snaps to center on desktop hover, pauses during drag/scrub/cooldown, and halts automatically offscreen (`IntersectionObserver`), on hidden tabs (`visibilitychange`), and under `prefers-reduced-motion: reduce`.
+- **Viewfinder Exposure Meter (`3 · · 2 · · 1 · · 0 · · 1 · · 2 · · 3`):** Interactive 19-tick graduated scrub bar with a live reticle needle, Prev/Next shutter buttons, keyboard arrows, horizontal trackpad/touch swipe, category filters (`All (13)`, `Competitions & Golds (6)`, `Speaking & Startups (4)`, `Leadership & School (3)`), live console metadata, and a click-to-inspect Lightbox photo viewer (`#ach-lightbox`).
+
+---
+
+### ✉️ 11. Contact Section & Portrait Tile
 - **Two-Column Contact Layout:** Glassmorphic FormSubmit contact form (`Full Name`, `Email Address`, `Your Message`) paired beside a framed portrait tile (`Arpit Mahajan.jpeg`) that stacks cleanly on mobile viewports.
 
 ---
