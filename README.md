@@ -105,16 +105,16 @@ A glassmorphic timeline rail with color-coded accent nodes and GSAP scroll revea
 
 ---
 
-### ✉️ 11. Contact Section & Portrait Tile
-- **Two-Column Contact Layout:** Glassmorphic FormSubmit contact form (`Full Name`, `Email Address`, `Your Message`) paired beside a framed portrait tile (`Arpit Mahajan.jpeg`) that stacks cleanly on mobile viewports.
+### ✉️ 11. Centered Contact Form
+- **Clean Single-Column Form:** Centered `600px` glassmorphic FormSubmit contact card (`Full Name`, `Email Address`, `Your Message`) aligned seamlessly over Dark and Light Mode backgrounds.
 
 ---
 
 ## 🛠️ Technology Stack & Architecture
 
 - **Core Structure:** Semantic HTML5
-- **Styling & Design System:** Vanilla CSS3 (Custom CSS Tokens, Isometric 3D Transforms, Glassmorphism, responsive `dvh` / `clamp()` sizing, and `prefers-reduced-motion` / coarse-pointer fallbacks)
-- **Logic & Animation Engine:** Modern ES6+ JavaScript, **GSAP 3.12 + ScrollTrigger**, custom underdamped Jelly Scroll spring loop
+- **Styling & Design System:** Vanilla CSS3 (Custom CSS Tokens, 3D Isometric & Cylindrical Transforms, SVG Concave Masks, Glassmorphism, responsive `dvh` / `clamp()` sizing, and `prefers-reduced-motion` / coarse-pointer fallbacks)
+- **Logic & Animation Engine:** Modern ES6+ JavaScript, **GSAP 3.12 + ScrollTrigger**, custom `requestAnimationFrame` controllers for Hero Scroll Reveal and 3D Curved Achievements Carousel
 - **Audio & Visual Engines:** **Web Audio API** (Custom Synthesizer), **HTML5 Canvas 2D API** (Solar System Orrery & 60-frame WebP 3D Volumetric Avatar)
 - **Iconography & Fonts:** Devicon CDN, Lucide Icons, Inline SVGs, Google Fonts (**Cormorant Garamond**, **Outfit**, **Plus Jakarta Sans**)
 - **Forms & Hosting:** FormSubmit, GitHub Pages (`arpit-mhjn1.github.io/arpit-portfolio`)
