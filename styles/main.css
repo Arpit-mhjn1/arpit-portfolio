@@ -279,7 +279,7 @@ h1, h2, h3 {
 /* Hero Section (First View Editorial Typography + Scroll-Driven Rising Reveal) */
 .hero-section {
     position: relative;
-    min-height: 205vh;
+    min-height: 240vh;
     width: 100%;
     padding: 0;
 }
@@ -358,10 +358,10 @@ html:not(.dark) .hero-display-line {
 .hero-portrait-layer {
     position: absolute;
     left: 50%;
-    bottom: 0;
+    bottom: clamp(72px, 11.5vh, 108px);
     z-index: 2;
-    height: min(72vh, 670px);
-    width: min(92vw, 670px);
+    height: min(63vh, 575px);
+    width: min(92vw, 575px);
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -379,11 +379,54 @@ html:not(.dark) .hero-display-line {
     object-position: bottom center;
     display: block;
     user-select: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
     filter: drop-shadow(0 -8px 32px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 26px rgba(34, 211, 238, 0.14));
 }
 
 html:not(.dark) .hero-portrait-cutout {
     filter: drop-shadow(0 -8px 28px rgba(15, 23, 42, 0.28));
+}
+
+/* Handwritten Calligraphy Signature Written Live on Scroll Below Portrait */
+.hero-signature-wrap {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(12px, 2.5vh, 26px);
+    z-index: 4;
+    width: clamp(235px, 24vw, 355px);
+    transform: translate3d(-50%, 16px, 0);
+    opacity: 0;
+    pointer-events: none;
+    color: #ffffff;
+    will-change: transform, opacity;
+}
+
+html:not(.dark) .hero-signature-wrap {
+    color: #172554;
+}
+
+.hero-signature-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 0 12px rgba(224, 242, 254, 0.36)) drop-shadow(0 4px 16px rgba(0, 0, 0, 0.85));
+}
+
+html:not(.dark) .hero-signature-svg {
+    filter: drop-shadow(0 2px 14px rgba(255, 255, 255, 0.92)) drop-shadow(0 1px 4px rgba(255, 255, 255, 0.78));
+}
+
+.hero-sig-nib {
+    fill: #38bdf8;
+    filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.95));
+    transition: opacity 0.12s ease;
+}
+
+html:not(.dark) .hero-sig-nib {
+    fill: #2563eb;
+    filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.85));
 }
 
 /* Desktop Editorial Corner Columns */
@@ -2805,6 +2848,7 @@ html:not(.dark) .isometric-keyboard {
 
     .hero-display-wrap,
     .hero-portrait-layer,
+    .hero-signature-wrap,
     .hero-corner-block,
     .hero-reveal-dock {
         transform: none !important;
@@ -2812,6 +2856,17 @@ html:not(.dark) .isometric-keyboard {
         transition: none !important;
         animation: none !important;
         pointer-events: auto !important;
+    }
+
+    .hero-signature-wrap {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        margin: -14px auto 0;
+    }
+
+    .hero-sig-nib {
+        display: none;
     }
 
     .hero-portrait-layer {
@@ -2965,14 +3020,14 @@ html:not(.dark) .isometric-keyboard {
         padding: 80px 5%;
     }
     .hero-section {
-        min-height: 192vh;
+        min-height: 215vh;
         padding: 0;
     }
     .hero-sticky-stage {
         padding: calc(var(--nav-h, 64px) + 6px) 2.5% 18px;
     }
     .hero-display-wrap {
-        padding-bottom: 6vh;
+        padding-bottom: 14.5vh;
     }
     .hero-kicker {
         font-size: 0.68rem;
@@ -2995,7 +3050,8 @@ html:not(.dark) .isometric-keyboard {
         transform-origin: center center;
     }
     .hero-portrait-layer {
-        height: min(68vh, 590px);
+        bottom: clamp(198px, 25.5vh, 224px);
+        height: min(49vh, 420px);
         width: auto;
         max-width: none;
     }
@@ -3003,6 +3059,10 @@ html:not(.dark) .isometric-keyboard {
         height: 100%;
         width: auto;
         max-width: none;
+    }
+    .hero-signature-wrap {
+        bottom: 174px;
+        width: clamp(185px, 53vw, 228px);
     }
     .hero-corner-block {
         display: none !important;

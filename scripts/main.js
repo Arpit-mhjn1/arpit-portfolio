@@ -1718,6 +1718,22 @@ isoKeys.forEach(key => {
     const cornerTR = document.getElementById('hero-corner-tr');
     const cornerBL = document.getElementById('hero-corner-bl');
     const cornerBR = document.getElementById('hero-corner-br');
+    const sigWrap = document.getElementById('hero-signature-wrap');
+    const sigNib = document.getElementById('hero-sig-nib');
+    const sigStrokes = sigWrap
+        ? Array.from(sigWrap.querySelectorAll('.hero-sig-stroke')).map((path) => {
+            const len = path.getTotalLength();
+            path.style.strokeDasharray = `${len}`;
+            path.style.strokeDashoffset = `${len}`;
+            path.style.strokeOpacity = '0';
+            return {
+                path,
+                len,
+                start: parseFloat(path.dataset.start) || 0,
+                end: parseFloat(path.dataset.end) || 1
+            };
+        })
+        : [];
     if (!heroSection || !displayWrap || !portraitLayer || !dock) return;
 
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1739,6 +1755,40 @@ isoKeys.forEach(key => {
         return clamp01(-rect.top / scrollRange);
     }
 
+    function updateSignatureDrawing(sigProgress) {
+        if (!sigWrap || !sigStrokes.length) return;
+        let activeStroke = null;
+        let activeLocal = 0;
+
+        for (let i = 0; i < sigStrokes.length; i++) {
+            const s = sigStrokes[i];
+            const span = Math.max(0.001, s.end - s.start);
+            const local = clamp01((sigProgress - s.start) / span);
+            if (local <= 0.0001) {
+                s.path.style.strokeOpacity = '0';
+                s.path.style.strokeDashoffset = s.len.toFixed(2);
+            } else {
+                s.path.style.strokeOpacity = '1';
+                s.path.style.strokeDashoffset = (s.len * (1 - local)).toFixed(2);
+                if (local < 1) {
+                    activeStroke = s;
+                    activeLocal = local;
+                }
+            }
+        }
+
+        if (sigNib) {
+            if (activeStroke && sigProgress > 0.005 && sigProgress < 0.995) {
+                const pt = activeStroke.path.getPointAtLength(activeStroke.len * activeLocal);
+                sigNib.setAttribute('cx', pt.x.toFixed(1));
+                sigNib.setAttribute('cy', pt.y.toFixed(1));
+                sigNib.style.opacity = '1';
+            } else {
+                sigNib.style.opacity = '0';
+            }
+        }
+    }
+
     function applyHeroProgress(progress) {
         if (reducedMotionQuery.matches) return;
 
@@ -1747,7 +1797,7 @@ isoKeys.forEach(key => {
         displayWrap.style.transform = `translate3d(0, ${(-titleT * 26).toFixed(1)}px, 0) scale(${(1 - titleT * 0.045).toFixed(4)})`;
 
         // 2. Cutout Portrait rises from bottom edge in front of DEVELOPER / AI ENGINEER
-        const portraitT = easeOutCubic(clamp01(progress / 0.50));
+        const portraitT = easeOutCubic(clamp01(progress / 0.44));
         const portraitOp = clamp01(progress / 0.10);
         const portraitY = (1 - portraitT) * 102;
         const portraitScale = 0.94 + 0.06 * portraitT;
@@ -1755,7 +1805,7 @@ isoKeys.forEach(key => {
         portraitLayer.style.transform = `translate3d(-50%, ${portraitY.toFixed(2)}%, 0) scale(${portraitScale.toFixed(3)})`;
 
         // 3. Desktop Editorial Corner Columns scroll up alongside the portrait
-        const topCornerT = easeOutCubic(clamp01((progress - 0.06) / 0.42));
+        const topCornerT = easeOutCubic(clamp01((progress - 0.04) / 0.38));
         const topCornerY = (1 - topCornerT) * 90;
         [cornerTL, cornerTR].forEach((el) => {
             if (!el) return;
@@ -1764,7 +1814,7 @@ isoKeys.forEach(key => {
             el.style.pointerEvents = topCornerT > 0.35 ? 'auto' : 'none';
         });
 
-        const botCornerT = easeOutCubic(clamp01((progress - 0.14) / 0.42));
+        const botCornerT = easeOutCubic(clamp01((progress - 0.12) / 0.38));
         const botCornerY = (1 - botCornerT) * 90;
         [cornerBL, cornerBR].forEach((el) => {
             if (!el) return;
@@ -1773,17 +1823,27 @@ isoKeys.forEach(key => {
             el.style.pointerEvents = botCornerT > 0.35 ? 'auto' : 'none';
         });
 
-        // 4. Mobile Intro Dock rises smoothly upward over lower edge once portrait appears
-        const dockT = easeOutCubic(clamp01((progress - 0.38) / 0.46));
+        // 4. Mobile Intro Dock rises smoothly upward once portrait appears
+        const dockT = easeOutCubic(clamp01((progress - 0.24) / 0.30));
         const dockY = (1 - dockT) * 68;
         const dockScale = 0.97 + 0.03 * dockT;
         dock.style.opacity = dockT.toFixed(3);
         dock.style.transform = `translate3d(-50%, ${dockY.toFixed(1)}px, 0) scale(${dockScale.toFixed(3)})`;
         dock.style.pointerEvents = dockT > 0.35 ? 'auto' : 'none';
 
-        // 5. Initial Scroll Cue fades out softly on first scroll
+        // 5. Calligraphy Signature writes smoothly stroke-by-stroke below the portrait
+        if (sigWrap) {
+            const sigT = clamp01((progress - 0.34) / 0.52);
+            const sigOp = clamp01((progress - 0.32) / 0.08);
+            const sigY = (1 - Math.min(1, sigT * 4)) * 14;
+            sigWrap.style.opacity = sigOp.toFixed(3);
+            sigWrap.style.transform = `translate3d(-50%, ${sigY.toFixed(1)}px, 0)`;
+            updateSignatureDrawing(sigT);
+        }
+
+        // 6. Initial Scroll Cue fades out softly on first scroll
         if (scrollCue) {
-            const cueOp = clamp01(1 - progress / 0.14);
+            const cueOp = clamp01(1 - progress / 0.12);
             scrollCue.style.opacity = cueOp.toFixed(3);
             scrollCue.style.transform = `translate3d(-50%, ${(progress * 18).toFixed(1)}px, 0)`;
             scrollCue.style.pointerEvents = cueOp > 0.2 ? 'auto' : 'none';
@@ -1819,7 +1879,7 @@ isoKeys.forEach(key => {
         scrollCue.addEventListener('click', () => {
             const scrollRange = Math.max(0, heroSection.offsetHeight - window.innerHeight);
             window.scrollTo({
-                top: Math.round(scrollRange * 0.68),
+                top: Math.round(scrollRange * 0.90),
                 behavior: reducedMotionQuery.matches ? 'auto' : 'smooth'
             });
         });
@@ -1828,7 +1888,11 @@ isoKeys.forEach(key => {
     window.addEventListener('scroll', onHeroScroll, { passive: true });
     window.addEventListener('resize', onHeroScroll, { passive: true });
 
-    targetProgress = computeTargetProgress();
-    currentProgress = targetProgress;
-    applyHeroProgress(currentProgress);
+    if (reducedMotionQuery.matches) {
+        updateSignatureDrawing(1);
+    } else {
+        targetProgress = computeTargetProgress();
+        currentProgress = targetProgress;
+        applyHeroProgress(currentProgress);
+    }
 })();
