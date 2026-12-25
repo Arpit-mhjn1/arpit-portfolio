@@ -6,7 +6,7 @@ if (typeof lucide !== 'undefined') {
 // Custom Cursor
 const cursorDot = document.querySelector('.cursor-dot');
 const cursorOutline = document.querySelector('.cursor-outline');
-const interactiveElements = document.querySelectorAll('a, button, input, textarea, .split-project-card, .cert-card, .ach-slide, .ach-shutter-btn, .ach-inspect-btn, .ach-lb-close, .ach-lb-nav-btn, .hero-scroll-cue, .filter-pill, .projects-toggle-btn, .experience-card, .icon-btn, .iso-key, .avatar-stage-wrap, .skill-orb');
+const interactiveElements = document.querySelectorAll('a, button, input, textarea, .split-project-card, .cert-card, .ach-slide, .ach-shutter-btn, .ach-inspect-btn, .ach-lb-close, .ach-lb-nav-btn, .hero-scroll-cue, .hero-corner-link, .filter-pill, .projects-toggle-btn, .experience-card, .icon-btn, .iso-key, .avatar-stage-wrap, .skill-orb');
 
 let lastX = 0;
 let lastY = 0;
@@ -1714,6 +1714,10 @@ isoKeys.forEach(key => {
     const portraitLayer = document.getElementById('hero-portrait-layer');
     const dock = document.getElementById('hero-reveal-dock');
     const scrollCue = document.getElementById('hero-scroll-cue');
+    const cornerTL = document.getElementById('hero-corner-tl');
+    const cornerTR = document.getElementById('hero-corner-tr');
+    const cornerBL = document.getElementById('hero-corner-bl');
+    const cornerBR = document.getElementById('hero-corner-br');
     if (!heroSection || !displayWrap || !portraitLayer || !dock) return;
 
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -1750,7 +1754,26 @@ isoKeys.forEach(key => {
         portraitLayer.style.opacity = portraitOp.toFixed(3);
         portraitLayer.style.transform = `translate3d(-50%, ${portraitY.toFixed(2)}%, 0) scale(${portraitScale.toFixed(3)})`;
 
-        // 3. Intro Dock & CTAs rise smoothly upward over lower edge once portrait appears
+        // 3. Desktop Editorial Corner Columns scroll up alongside the portrait
+        const topCornerT = easeOutCubic(clamp01((progress - 0.06) / 0.42));
+        const topCornerY = (1 - topCornerT) * 90;
+        [cornerTL, cornerTR].forEach((el) => {
+            if (!el) return;
+            el.style.opacity = topCornerT.toFixed(3);
+            el.style.transform = `translate3d(0, ${topCornerY.toFixed(1)}px, 0)`;
+            el.style.pointerEvents = topCornerT > 0.35 ? 'auto' : 'none';
+        });
+
+        const botCornerT = easeOutCubic(clamp01((progress - 0.14) / 0.42));
+        const botCornerY = (1 - botCornerT) * 90;
+        [cornerBL, cornerBR].forEach((el) => {
+            if (!el) return;
+            el.style.opacity = botCornerT.toFixed(3);
+            el.style.transform = `translate3d(0, ${botCornerY.toFixed(1)}px, 0)`;
+            el.style.pointerEvents = botCornerT > 0.35 ? 'auto' : 'none';
+        });
+
+        // 4. Mobile Intro Dock rises smoothly upward over lower edge once portrait appears
         const dockT = easeOutCubic(clamp01((progress - 0.38) / 0.46));
         const dockY = (1 - dockT) * 68;
         const dockScale = 0.97 + 0.03 * dockT;
@@ -1758,7 +1781,7 @@ isoKeys.forEach(key => {
         dock.style.transform = `translate3d(-50%, ${dockY.toFixed(1)}px, 0) scale(${dockScale.toFixed(3)})`;
         dock.style.pointerEvents = dockT > 0.35 ? 'auto' : 'none';
 
-        // 4. Initial Scroll Cue fades out softly on first scroll
+        // 5. Initial Scroll Cue fades out softly on first scroll
         if (scrollCue) {
             const cueOp = clamp01(1 - progress / 0.14);
             scrollCue.style.opacity = cueOp.toFixed(3);
@@ -1796,7 +1819,7 @@ isoKeys.forEach(key => {
         scrollCue.addEventListener('click', () => {
             const scrollRange = Math.max(0, heroSection.offsetHeight - window.innerHeight);
             window.scrollTo({
-                top: Math.round(scrollRange * 0.88),
+                top: Math.round(scrollRange * 0.68),
                 behavior: reducedMotionQuery.matches ? 'auto' : 'smooth'
             });
         });
